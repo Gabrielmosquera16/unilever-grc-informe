@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unilever · Informe GRC de Seguridad de la Información y Protección de Datos</title>
+<meta name="description" content="Informe ejecutivo interactivo de Gobernanza, Riesgo y Cumplimiento (GRC) sobre la transformación digital y la sala de operaciones virtual global de Unilever.">
+<meta name="author" content="Gabriel Mosquera">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1F33'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial' font-size='24' font-weight='700' fill='%2312967B' text-anchor='middle'%3EGRC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0A1F33; --navy-2:#123A5A; --navy-3:#1B4B73;
+  --teal:#0E7C66; --teal-2:#12967B; --teal-soft:#E7F4F1;
+  --gold:#C9A227; --gold-soft:#FBF5E2;
+  --ink:#16232F; --muted:#5B6B7B; --line:#E1E7ED; --line-2:#EEF2F6;
+  --bg:#F4F6F8; --white:#FFFFFF;
+  --red:#B42318; --red-soft:#FDECEA;
+  --amber:#B54708; --amber-soft:#FEF3E7;
+  --green:#067647; --green-soft:#E8F5EE;
+  --blue:#175CD3; --blue-soft:#EAF1FD;
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 1px 2px rgba(10,31,51,.06),0 8px 24px rgba(10,31,51,.06);
+  --shadow-lg:0 18px 48px rgba(10,31,51,.16);
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw}
+h1,h2,h3,h4{line-height:1.22;margin:0;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:999}
+.skip:focus{left:8px;top:8px}
+
+/* ---------- LAYOUT ---------- */
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--navy);color:#DCE6EF;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:26px 20px 20px;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(140deg,var(--teal-2),#0A5B4C);display:grid;place-items:center;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.brand-mark span{font-weight:800;font-size:15px;color:#fff;letter-spacing:.02em}
+.brand-text strong{display:block;font-size:15px;color:#fff;letter-spacing:.01em}
+.brand-text small{display:block;font-size:11.5px;color:#9FB3C6;margin-top:2px;letter-spacing:.04em;text-transform:uppercase}
+.nav{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;gap:11px;align-items:center;padding:9px 11px;border-radius:9px;color:#C9D6E3;font-size:14px;text-decoration:none;transition:background .15s,color .15s}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.active{background:rgba(18,150,123,.22);color:#fff;box-shadow:inset 3px 0 0 var(--teal-2)}
+.nav .num{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:0 0 auto}
+.nav a.active .num{background:var(--teal)}
+.nav-sep{margin:18px 0 8px;padding:0 11px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7F95AB}
+.student{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:12.5px;color:#B9C9D8}
+.student strong{display:block;color:#fff;font-size:13.5px}
+.student dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:9px 0 0}
+.student dt{color:#8FA5BA}
+.student dd{margin:0;color:#DCE6EF}
+.main{min-width:0;padding:0 0 70px}
+.view{display:none;animation:fade .28s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(135deg,#08192A 0%,#0E2E4A 45%,#0F4A46 100%);color:#fff;padding:64px 56px 54px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(18,150,123,.35),transparent 62%)}
+.hero:before{content:"";position:absolute;left:40%;bottom:-180px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.14),transparent 65%)}
+.hero-inner{position:relative;z-index:1;max-width:980px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#8FE0CD;font-weight:600;margin-bottom:18px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--teal-2);display:inline-block}
+.hero h1{font-size:clamp(30px,4vw,46px);max-width:880px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#8FE0CD}
+.hero .lede{margin-top:18px;max-width:760px;color:#C6D5E3;font-size:17px}
+.meta-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#E4EDF4;font-size:12.5px;padding:6px 12px;border-radius:999px}
+.chip b{color:#fff;font-weight:600}
+
+/* ---------- CONTENT ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 56px}
+@media(max-width:900px){.wrap{padding:0 22px}.hero{padding:44px 22px}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-34px auto 0;position:relative;z-index:2;max-width:1180px;padding:0 56px}
+@media(max-width:900px){.kpis{padding:0 22px;grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.kpi .val{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1}
+.kpi .lbl{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.kpi .val small{font-size:14px;font-weight:600;color:var(--muted)}
+
+section.block{padding:54px 0 10px}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+.sec-num{width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:0 0 auto;box-shadow:0 6px 16px rgba(10,31,51,.18)}
+.sec-head h2{font-size:26px}
+.sec-head .sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+.prose{max-width:900px}
+.prose p{color:#2C3B4A}
+.lede-2{font-size:17.5px;color:#334456}
+.grid-2{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.card h3{font-size:16.5px;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card.accent{border-left:4px solid var(--teal)}
+.card.warn{border-left:4px solid var(--amber)}
+.card.risk{border-left:4px solid var(--red)}
+.card.info{border-left:4px solid var(--blue)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:#0A5B4C}
+.tag.legal{background:var(--blue-soft);color:#123F91}
+.tag.vol{background:var(--gold-soft);color:#7A5E00}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+
+/* findings list */
+.findings{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.findings li{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.findings li .fi{width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:#0A5B4C;display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto;margin-top:2px}
+.findings li b{color:var(--navy)}
+.findings li span{font-size:14.5px}
+
+/* matrix launcher */
+.launch{margin:34px 0 8px;background:linear-gradient(120deg,#0C2740,#0F4A46);border-radius:var(--radius);padding:26px 28px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow-lg)}
+.launch h3{font-size:18px;color:#fff;margin-bottom:4px}
+.launch p{margin:0;color:#BFD3D0;font-size:14px;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal-2);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:14.5px;font-weight:600;box-shadow:0 6px 18px rgba(18,150,123,.32);transition:transform .12s,background .15s}
+.btn:hover{background:#0F8A72;transform:translateY(-1px);text-decoration:none}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.small{padding:8px 14px;font-size:13px}
+.btn.dark{background:var(--navy);box-shadow:none}
+.btn.dark:hover{background:var(--navy-2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7CC9B8;outline-offset:2px}
+
+/* flow diagram */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+.flow-col{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;position:relative}
+.flow-col h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.flow-col ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.flow-col li{font-size:13px;background:var(--line-2);border-radius:6px;padding:6px 9px}
+.flow-col:after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--teal);font-weight:800;font-size:18px;z-index:1}
+.flow-col:last-child:after{display:none}
+@media(max-width:900px){.flow-col:after{display:none}}
+
+/* heatmap */
+.heat{display:grid;grid-template-columns:auto repeat(5,1fr);gap:6px;max-width:640px;width:100%;font-size:12px}
+.heat div{display:grid;place-items:center;border-radius:7px;min-height:46px;font-weight:700}
+.heat .axis{background:transparent;color:var(--muted);font-weight:600;font-size:11px;min-height:auto}
+.heat .cell{color:#fff;position:relative;cursor:default}
+.heat .cell.low{background:#4E9F7A}
+.heat .cell.mid{background:#C9A227}
+.heat .cell.high{background:#C4632A}
+.heat .cell.crit{background:#A62B22}
+.heat .cell small{font-size:10px;opacity:.85;font-weight:500;position:absolute;bottom:4px}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#F7F9FB;color:var(--navy);text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FAFCFD}
+td.id{font-weight:700;color:var(--navy);white-space:nowrap;font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.crit{background:#A62B22;color:#fff}
+.pill.high{background:#C4632A;color:#fff}
+.pill.med{background:#C9A227;color:#fff}
+.pill.low{background:#4E9F7A;color:#fff}
+.pill.g{background:var(--green-soft);color:var(--green)}
+.pill.a{background:var(--amber-soft);color:var(--amber)}
+.pill.r{background:var(--red-soft);color:var(--red)}
+.pill.b{background:var(--blue-soft);color:var(--blue)}
+.pill.n{background:var(--line-2);color:var(--muted)}
+
+/* matrix overlay */
+.matrix{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;flex-direction:column;overflow:hidden}
+.matrix.active{display:flex}
+.mx-top{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mx-top .mt{font-size:15px;font-weight:700}
+.mx-top .ms{font-size:12px;color:#A9BCCE;margin-top:1px}
+.mx-top .spacer{flex:1}
+.mx-top .btn{padding:8px 14px;font-size:13px}
+.mx-tools{background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.mx-tools input,.mx-tools select{font-family:inherit;font-size:13px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+.mx-tools input[type=search]{flex:1;min-width:200px;max-width:360px}
+.mx-tools select{min-width:150px}
+.mx-count{font-size:12.5px;color:var(--muted);margin-left:auto}
+.mx-body{padding:22px 24px 60px;overflow:auto;flex:1}
+.mx-body .table-wrap{border-radius:12px}
+.mx-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.mx-legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+.road .ph{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;border-top:4px solid var(--teal)}
+.road .ph h4{font-size:14px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.road .ph strong{display:block;font-size:19px;color:var(--navy);margin:6px 0 10px}
+.road .ph ul{margin:0;padding-left:18px;font-size:13.5px;color:#2C3B4A}
+.road .ph li{margin-bottom:5px}
+
+/* verdict */
+.verdict{background:linear-gradient(135deg,#0C2740,#0E3B4E);color:#fff;border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow-lg)}
+.verdict .vt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8FE0CD;font-weight:700}
+.verdict h3{font-size:24px;margin:10px 0 12px;color:#fff}
+.verdict p{color:#C6D5E3;margin-bottom:0}
+.verdict .stat{display:inline-block;margin-top:18px;background:rgba(180,35,24,.22);border:1px solid rgba(255,120,110,.35);color:#FFD9D4;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+
+/* refs */
+.refs{font-size:13.5px;color:#3B4B5B}
+.refs li{margin-bottom:7px}
+.refs .u{word-break:break-all;color:var(--muted);font-size:12.5px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 0;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* topbar mobile */
+.topbar{display:none;background:var(--navy);color:#fff;padding:12px 16px;align-items:center;gap:12px;position:sticky;top:0;z-index:40}
+.topbar button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:6px 10px;font-size:18px;line-height:1}
+.topbar strong{font-size:14px}
+@media(max-width:1024px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;transform:translateX(-100%);transition:transform .2s;z-index:80;height:100vh}
+  .sidebar.open{transform:none;box-shadow:var(--shadow-lg)}
+  .topbar{display:flex}
+  .backdrop{position:fixed;inset:0;background:rgba(6,18,30,.5);z-index:70;display:none}
+  .backdrop.show{display:block}
+}
+
+/* print */
+@media print{
+  .sidebar,.topbar,.launch,.mx-tools,.mx-top .btn,.foot,.backdrop{display:none!important}
+  .app{display:block}
+  .hero{padding:24px;background:#0A1F33!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap,.kpis{padding:0 12px;max-width:none}
+  .kpi, .card, .table-wrap, .verdict{box-shadow:none;break-inside:avoid}
+  .view{display:block!important}
+  .matrix{position:static;display:block;overflow:visible}
+  .mx-body{overflow:visible;padding:0}
+  th{position:static}
+  body{background:#fff}
+  a[href^="#"]{text-decoration:none;color:inherit}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="topbar">
+  <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <strong>Unilever · Informe GRC</strong>
+</div>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <div class="brand">
+      <div class="brand-mark"><span>GRC</span></div>
+      <div class="brand-text">
+        <strong>Unilever · Industria 4.0</strong>
+        <small>Informe ejecutivo</small>
+      </div>
+    </div>
+    <ul class="nav" id="nav">
+      <li><a href="#inicio" data-view="inicio"><span class="num">§</span> Inicio y resumen</a></li>
+      <li class="nav-sep">Cinco partes del análisis</li>
+      <li><a href="#parte-1" data-view="parte-1"><span class="num">I</span> Activos de información</a></li>
+      <li><a href="#parte-2" data-view="parte-2"><span class="num">II</span> Riesgos de seguridad</a></li>
+      <li><a href="#parte-3" data-view="parte-3"><span class="num">III</span> Protección de datos</a></li>
+      <li><a href="#parte-4" data-view="parte-4"><span class="num">IV</span> Controles de seguridad</a></li>
+      <li><a href="#parte-5" data-view="parte-5"><span class="num">V</span> Cumplimiento normativo</a></li>
+      <li class="nav-sep">Cierre</li>
+      <li><a href="#conclusiones" data-view="conclusiones"><span class="num">✓</span> Conclusiones y plan</a></li>
+      <li><a href="#referencias" data-view="referencias"><span class="num">§</span> Referencias</a></li>
+    </ul>
+    <div class="student">
+      <strong>Gabriel Mosquera</strong>
+      <dl>
+        <dt>Grupo</dt><dd>1S3231</dd>
+        <dt>Curso</dt><dd>Tópicos Especiales I</dd>
+        <dt>Profesor</dt><dd>Eduardo Snape</dd>
+      </dl>
+    </div>
+  </aside>
+
+  <main class="main" id="contenido">
+    <!-- ================= INICIO ================= -->
+    <section class="view active" id="view-inicio" data-title="Inicio y resumen">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">Proyecto final · Gobernanza, Riesgo y Cumplimiento</div>
+          <h1>¿Puede Unilever abrir una sala de operaciones virtual global <em>sin comprometer la planta ni los datos</em>?</h1>
+          <p class="lede">Evaluación integral de seguridad de la información y protección de datos para la transformación digital de las operaciones industriales de Unilever, en el marco del caso de Harvard Business School <em>Unilever: Trabajo remoto en la fabricación</em> (625-S11).</p>
+          <div class="meta-chips">
+            <span class="chip">Estudiante <b>Gabriel Mosquera</b></span>
+            <span class="chip">Grupo <b>1S3231</b></span>
+            <span class="chip">Profesor <b>Eduardo Snape</b></span>
+            <span class="chip">Curso <b>Tópicos Especiales I · GRC</b></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="kpis" aria-label="Indicadores del análisis">
+        <div class="kpi"><div class="val">22</div><div class="lbl">Activos tecnológicos y de información inventariados</div></div>
+        <div class="kpi"><div class="val">14</div><div class="lbl">Riesgos evaluados con matriz de probabilidad e impacto</div></div>
+        <div class="kpi"><div class="val">26</div><div class="lbl">Controles evaluados o propuestos y priorizados</div></div>
+        <div class="kpi"><div class="val">24</div><div class="lbl">Requisitos legales y estándares analizados</div></div>
+      </div>
+
+      <div class="wrap">
+        <section class="block" aria-labelledby="h-resumen">
+          <div class="sec-head">
+            <div class="sec-num">§</div>
+            <div>
+              <h2 id="h-resumen">Resumen ejecutivo</h2>
+              <div class="sub">Respuesta a la pregunta central de la alta dirección de Unilever</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="prose">
+              <p class="lede-2">Unilever está convirtiendo sus fábricas en entornos ciberfísicos: sensores IIoT, controladores industriales conectados, plataformas en la nube que procesan telemetría en tiempo real y, como siguiente paso, una <strong>sala de operaciones virtual global</strong> capaz de supervisar y controlar plantas en varios países desde un único centro.</p>
+              <p>La transformación crea valor operativo, pero también disuelve el perímetro clásico: el control de procesos deja de estar encerrado en la red de planta y pasa a depender de identidades, enlaces remotos, proveedores externos y plataformas cloud. En términos de GRC, eso significa que el riesgo ya no es solo "que se caiga un servidor", sino <strong>que alguien manipule una consigna de producción, que se pierda la visibilidad de una línea o que se filtren fórmulas y datos personales</strong>.</p>
+              <p>El análisis identifica los activos críticos, evalúa catorce riesgos, revisa cómo se protegen los datos, contrasta los controles descritos en el caso con las brechas que quedan abiertas y ordena las obligaciones legales y los estándares aplicables. El resultado es un veredicto condicionado y un plan de tratamiento por fases.</p>
+            </div>
+            <div class="verdict">
+              <div class="vt">Veredicto</div>
+              <h3>No existen aún las condiciones para ampliar el proyecto en su alcance global.</h3>
+              <p>Unilever puede avanzar, pero de forma condicionada: el caso no evidencia un modelo de seguridad OT maduro, ni segmentación verificable, ni control de terceros a escala multinacional. La sala global solo debería operar con un alcance limitado y de solo lectura hasta cerrar cinco condiciones de viabilidad.</p>
+              <div class="stat">Riesgo residual global: alto · 5 riesgos críticos</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h-condiciones">
+          <div class="sec-head">
+            <div class="sec-num">1</div>
+            <div>
+              <h2 id="h-condiciones">Las cinco condiciones antes de ampliar</h2>
+              <div class="sub">Criterios de decisión (go / no-go) que la alta dirección debería exigir</div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card accent"><span class="tag">Condición 1</span><h3>Modelo de zonas y conductos</h3><p>Arquitectura OT segmentada conforme a IEC 62443-3-2/3-3, con DMZ industrial, inventario validado de activos y ausencia de rutas directas entre la sala de operaciones y las redes de control.</p></div>
+            <div class="card accent"><span class="tag">Condición 2</span><h3>Identidad privilegiada y acceso justo a tiempo</h3><p>MFA resistente a phishing, acceso temporal aprobado, grabación de sesiones y separación estricta entre operadores, ingenieros y proveedores. Ninguna cuenta compartida en la sala global.</p></div>
+            <div class="card accent"><span class="tag">Condición 3</span><h3>Visibilidad y respuesta OT</h3><p>Monitoreo pasivo del tráfico industrial, detección de anomalías en consignas y un plan de respuesta con ensayos de continuidad: la planta debe poder operar en modo local si se pierde el enlace global.</p></div>
+            <div class="card accent"><span class="tag">Condición 4</span><h3>Gobierno de terceros y cadena de suministro</h3><p>Evaluación de seguridad de integradores y fabricantes de equipos, contratos con derechos de auditoría, inventario de firmware y un proceso de actualización firmado y probado.</p></div>
+            <div class="card accent"><span class="tag">Condición 5</span><h3>Marco de protección de datos multinacional</h3><p>Registro de tratamientos, base jurídica por país, evaluación de impacto, mecanismos de transferencia internacional y control de acceso basado en atributos y mínimo privilegio.</p></div>
+            <div class="card info"><span class="tag">Criterio de salida</span><h3>Prueba de eficacia</h3><p>Ninguna condición se considera cerrada por documentación: debe demostrarse con evidencias verificables (pruebas de penetración, ejercicios de mesa, métricas de detección y auditorías internas).</p></div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h-partes">
+          <div class="sec-head">
+            <div class="sec-num">2</div>
+            <div>
+              <h2 id="h-partes">Cómo está organizado el informe</h2>
+              <div class="sub">Cada parte incluye su matriz detallada y un botón para regresar</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Parte I · Activos de información</h3>
+              <p>Inventario de 22 activos tecnológicos y de información, su clasificación de criticidad y sensibilidad, las dependencias entre sistemas y operaciones, y los flujos de información entre fábrica, procesamiento y administración remota.</p>
+              <a class="btn small dark" href="#matriz-1">Abrir matriz de activos</a>
+            </div>
+            <div class="card">
+              <h3>Parte II · Evaluación de riesgos</h3>
+              <p>Matriz de 14 riesgos con activo afectado, amenaza, vulnerabilidad, probabilidad, impacto y nivel, más el análisis de los riesgos prioritarios y su mapa de calor.</p>
+              <a class="btn small dark" href="#matriz-2">Abrir matriz de riesgos</a>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:16px">
+            <div class="card">
+              <h3>Parte III · Protección de datos</h3>
+              <p>Clasificación de datos, riesgos de tratamiento y almacenamiento, mecanismos de confidencialidad, integridad y disponibilidad, desafíos internacionales y control de terceros.</p>
+              <a class="btn small dark" href="#matriz-3">Abrir matriz de datos</a>
+            </div>
+            <div class="card">
+              <h3>Parte IV · Controles</h3>
+              <p>Controles descritos en el caso, su alcance y limitaciones, brechas detectadas, controles adicionales priorizados y método de verificación de eficacia.</p>
+              <a class="btn small dark" href="#matriz-4">Abrir matriz de controles</a>
+            </div>
+            <div class="card">
+              <h3>Parte V · Cumplimiento</h3>
+              <p>Obligaciones legales y estándares voluntarios, aplicabilidad al proyecto, evidencia disponible y acciones recomendadas por jurisdicción.</p>
+              <a class="btn small dark" href="#matriz-5">Abrir matriz de cumplimiento</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h-como">
+          <div class="sec-head">
+            <div class="sec-num">3</div>
+            <div>
+              <h2 id="h-como">Cómo navegar este informe</h2>
+              <div class="sub">Funciona sin conexión y también se puede imprimir o guardar como PDF</div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card info"><h3>Navegación por secciones</h3><p>El menú lateral abre cualquiera de las cinco partes, las conclusiones o las referencias. En pantallas pequeñas se abre con el botón ☰.</p></div>
+            <div class="card info"><h3>Matrices interactivas</h3><p>Cada matriz se abre a pantalla completa, permite buscar por texto, filtrar por nivel o categoría, ordenar por columna y regresar al informe con un clic.</p></div>
+            <div class="card info"><h3>Uso sin internet</h3><p>Todo el contenido, los estilos y los gráficos están incluidos en este único archivo. No se descarga nada de internet ni se requiere software adicional.</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= PARTE I ================= -->
+    <section class="view" id="view-parte-1" data-title="Parte I · Activos de información">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">I</div>
+          <div>
+            <h2>Identificación y clasificación de activos de información</h2>
+            <div class="sub">Qué existe en la planta conectada, qué información la atraviesa y cuánto importa</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="prose">
+            <p class="lede-2">Una sala de operaciones virtual global solo puede evaluarse si antes se sabe qué se va a gobernar. En una fábrica conectada conviven tres mundos que responden a lógicas distintas: los sistemas de control industrial (OT), los sistemas corporativos de información (IT) y las personas que, desde cualquier país, actúan sobre ambos.</p>
+            <p>El inventario parte de la cadena física de producción: sensores y actuadores conectados a controladores lógicos (PLC) y sistemas de control distribuido (DCS), supervisados por SCADA y coordinados por un sistema de ejecución de manufactura (MES). Sobre esa base operan el historiador de procesos, las plataformas de analítica y mantenimiento predictivo, y los servicios en la nube que alimentan la sala global.</p>
+            <p>La clasificación no se limita a etiquetar activos: mide la confidencialidad, la integridad y la disponibilidad de cada uno y la traduce en criticidad operativa. En OT, la disponibilidad y la integridad pesan más que la confidencialidad, porque una consigna alterada o una línea detenida tienen consecuencias físicas inmediatas. En los datos de fórmulas y recetas, en cambio, la confidencialidad es el eje central.</p>
+          </div>
+          <div class="card warn">
+            <h3>Supuesto de trabajo</h3>
+            <p>El caso describe la iniciativa y sus tecnologías a alto nivel, pero no entrega un inventario técnico detallado. El inventario de esta sección se construye a partir de la arquitectura típica de una planta de consumo masivo en Industria 4.0 y se declara explícitamente como reconstrucción analítica. Cada activo es una hipótesis razonable que debe validarse en campo durante la fase de descubrimiento.</p>
+            <p style="margin-bottom:0"><strong>Implicación:</strong> la precisión del inventario es una condición previa del proyecto; sin descubrimiento de activos no es posible afirmar que la segmentación sea efectiva.</p>
+          </div>
+        </div>
+
+        <h3 style="margin:34px 0 8px;font-size:19px">Flujos de información entre fábrica, procesamiento y administración remota</h3>
+        <p style="color:var(--muted);max-width:860px;font-size:14px">La información asciende desde el piso de planta hasta la nube y desciende como instrucciones, aprobaciones y actualizaciones. Cada flecha es una superficie de ataque y, a la vez, un punto de control.</p>
+        <div class="flow" role="img" aria-label="Diagrama de flujo: fábrica, borde industrial, nube y sala de operaciones">
+          <div class="flow-col">
+            <h4>1 · Fábrica</h4>
+            <ul>
+              <li>Sensores y actuadores IIoT</li>
+              <li>PLC y DCS</li>
+              <li>SCADA y HMI locales</li>
+              <li>MES y sistemas de calidad</li>
+            </ul>
+          </div>
+          <div class="flow-col">
+            <h4>2 · Borde industrial</h4>
+            <ul>
+              <li>Gateways y convertidores de protocolo</li>
+              <li>Historiador de procesos</li>
+              <li>DMZ industrial y firewall</li>
+              <li>Servidor de acceso remoto (jump host)</li>
+            </ul>
+          </div>
+          <div class="flow-col">
+            <h4>3 · Procesamiento</h4>
+            <ul>
+              <li>Plataforma de datos en la nube</li>
+              <li>Analítica y mantenimiento predictivo</li>
+              <li>Gemelo digital y simulación</li>
+              <li>Directorio de identidades corporativo</li>
+            </ul>
+          </div>
+          <div class="flow-col">
+            <h4>4 · Administración remota</h4>
+            <ul>
+              <li>Sala de operaciones virtual global</li>
+              <li>Equipos de ingeniería y soporte</li>
+              <li>Proveedores de automatización</li>
+              <li>Seguridad y monitoreo (SOC/NOC)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:30px">
+          <div class="card">
+            <h3>Qué información se recopila y por qué importa</h3>
+            <p>Seis familias de información concentran el riesgo. La telemetría de proceso (temperatura, presión, caudal, velocidad) describe cómo se fabrica el producto y revela la capacidad instalada. Las recetas y fórmulas contienen la ventaja competitiva de la marca. Los datos de calidad y trazabilidad permiten responder ante un retiro de producto. Los registros de mantenimiento anticipan fallas y, a la vez, exponen la vulnerabilidad de los equipos.</p>
+            <p style="margin-bottom:0">A estas familias se suman los datos personales de la plantilla —turnos, biometría de acceso, salud ocupacional, video de planta— y los datos de identidad y autenticación de todos los usuarios de la sala global, incluidos contratistas de terceros.</p>
+          </div>
+          <div class="card">
+            <h3>Dependencias que convierten un fallo en una parada</h3>
+            <p>La sala global depende de cuatro cadenas críticas: la conectividad fábrica-nube, el directorio de identidades, el proveedor de nube y los enlaces de soporte de los fabricantes de equipos. Si falla la conectividad, la planta debe poder seguir operando localmente; si falla el directorio, nadie puede autenticarse y la operación remota se detiene; si falla el proveedor cloud, se pierde la visibilidad y la analítica, pero no el control local.</p>
+            <p style="margin-bottom:0">La dependencia más delicada es la de terceros: el mismo canal que permite que un especialista del fabricante reinicie un PLC es el que puede usarse para moverlo a un estado inseguro.</p>
+          </div>
+        </div>
+
+        <div class="launch">
+          <div>
+            <h3>Matriz I · Inventario y clasificación de activos</h3>
+            <p>22 activos con tipo, ubicación, criticidad, valoración CIA, justificación y dependencias. Incluye la tabla de tipos de información y su clasificación de sensibilidad.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="#matriz-1">Abrir matriz →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTE II ================= -->
+    <section class="view" id="view-parte-2" data-title="Parte II · Riesgos de seguridad">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">II</div>
+          <div>
+            <h2>Evaluación de riesgos de seguridad de la información</h2>
+            <div class="sub">Catorce escenarios de riesgo, su mapa de calor y el análisis de los prioritarios</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="prose">
+            <p class="lede-2">El riesgo en una planta conectada no se distribuye de forma uniforme. Se concentra allí donde la convergencia IT/OT crea un puente: la conexión remota, los gateways industriales, las estaciones de ingeniería y los accesos de proveedores. Cuatro de los cinco riesgos críticos comparten esa característica.</p>
+            <p>La metodología sigue ISO 31000 y usa una escala de cinco niveles para probabilidad e impacto, con un nivel de riesgo calculado como el producto de ambos. El impacto se valora por su efecto combinado en seguridad física, continuidad de producción, cumplimiento y reputación. La probabilidad se estima considerando la exposición, la sofisticación de la amenaza y la eficacia de los controles existentes.</p>
+            <p>La evaluación es cualitativa porque el caso no aporta datos históricos de incidentes ni resultados de pruebas técnicas. Esta limitación se declara y se traduce en una recomendación: antes de ampliar el proyecto, Unilever debería sustituir las estimaciones por datos propios mediante un análisis de riesgos formal del sistema (IEC 62443-3-2) y pruebas de penetración en OT.</p>
+          </div>
+          <div class="card">
+            <h3>Escala de valoración</h3>
+            <table style="font-size:12.5px">
+              <tr><th>Nivel</th><th>Probabilidad</th><th>Impacto</th></tr>
+              <tr><td class="id">1</td><td>Muy baja · sin precedentes en el sector</td><td>Insignificante · sin efecto operativo</td></tr>
+              <tr><td class="id">2</td><td>Baja · posible en varios años</td><td>Menor · retraso localizado</td></tr>
+              <tr><td class="id">3</td><td>Media · esperable en el año</td><td>Moderado · parada parcial o multa menor</td></tr>
+              <tr><td class="id">4</td><td>Alta · probable en meses</td><td>Mayor · parada de línea o brecha de datos</td></tr>
+              <tr><td class="id">5</td><td>Muy alta · esperable en semanas</td><td>Crítico · riesgo para personas o pérdida masiva</td></tr>
+            </table>
+            <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Nivel = probabilidad × impacto. 1-5 bajo · 6-11 medio · 12-19 alto · 20-25 crítico.</p>
+          </div>
+        </div>
+
+        <h3 style="margin:34px 0 12px;font-size:19px">Mapa de calor de los 14 riesgos</h3>
+        <div class="heat" id="heatmap" role="img" aria-label="Mapa de calor de riesgos por probabilidad e impacto"></div>
+
+        <h3 style="margin:36px 0 14px;font-size:19px">Análisis de los riesgos prioritarios</h3>
+        <div class="grid-2">
+          <div class="card risk"><span class="tag red">Crítico · 20</span><h3>R-01 · Toma de control remoto con credenciales comprometidas</h3><p>Una campaña de phishing o fatiga de MFA sobre operadores de la sala global puede entregar acceso legítimo a un atacante. El riesgo no está en el firewall, sino en la identidad: una sesión válida que entra por la puerta principal y puede cambiar consignas, detener líneas o lanzar acciones destructivas en varias plantas a la vez.</p><p style="margin-bottom:0"><strong>Tratamiento:</strong> autenticación resistente a phishing, aprobación dual para acciones críticas, grabación de sesiones y segregación de funciones entre quien solicita y quien aprueba.</p></div>
+          <div class="card risk"><span class="tag red">Crítico · 20</span><h3>R-03 · Ransomware desde IT hacia OT</h3><p>El caso describe una organización con miles de fábricas y una infraestructura corporativa compartida. Si la red de planta no está aislada de la red corporativa, el mismo ransomware que cifra servidores de oficina puede alcanzar el historiador, el MES o los servidores de dominio de la fábrica y detener la producción.</p><p style="margin-bottom:0"><strong>Tratamiento:</strong> segmentación por zonas, respaldos inmutables y probados, cuentas de servicio con mínimo privilegio y capacidad de recuperación en frío de los sistemas de control.</p></div>
+          <div class="card risk"><span class="tag high">Alto · 16</span><h3>R-05 · Compromiso de terceros con acceso remoto</h3><p>Integradores, fabricantes de PLC y equipos de mantenimiento suelen conservar accesos permanentes. Un proveedor comprometido se convierte en un ataque de cadena de suministro directo al piso de planta, con frecuencia sin que el operador de Unilever lo detecte.</p><p style="margin-bottom:0"><strong>Tratamiento:</strong> acceso justo a tiempo, cuentas nominales, supervisión de sesión y derecho contractual de auditoría.</p></div>
+          <div class="card risk"><span class="tag high">Alto · 16</span><h3>R-11 · Gateways y dispositivos IIoT inseguros</h3><p>Los gateways industriales nacieron para conectar, no para protegerse. Credenciales por defecto, firmware sin firmar, puertos de administración expuestos y protocolos heredados sin cifrar son patrones habituales en proyectos de digitalización acelerados.</p><p style="margin-bottom:0"><strong>Tratamiento:</strong> endurecimiento de configuración, inventario de firmware, actualizaciones firmadas y monitoreo pasivo de tráfico industrial.</p></div>
+        </div>
+
+        <div class="launch">
+          <div>
+            <h3>Matriz II · Evaluación de riesgos</h3>
+            <p>14 riesgos con activo afectado, amenaza, vulnerabilidad, probabilidad, impacto y nivel, más controles existentes y estrategia de tratamiento.</p>
+          </div>
+          <a class="btn" href="#matriz-2">Abrir matriz →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTE III ================= -->
+    <section class="view" id="view-parte-3" data-title="Parte III · Protección de datos">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">III</div>
+          <div>
+            <h2>Evaluación de protección de datos</h2>
+            <div class="sub">Qué datos se tratan, dónde viajan y cómo se garantiza confidencialidad, integridad y disponibilidad</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="prose">
+            <p class="lede-2">La sala de operaciones virtual global convierte a Unilever en responsable de un flujo continuo de datos que cruza fronteras sin que nadie tenga que "decidir" moverlo: la telemetría sube a la nube, se replica en regiones, se analiza con modelos y se expone a equipos distribuidos. Esa fluidez es exactamente lo que dificulta el cumplimiento.</p>
+            <p>El análisis distingue tres categorías que suelen confundirse. Los <strong>datos personales</strong> (empleados, biometría, salud, video) activan obligaciones de protección de datos y derechos de los titulares. Los <strong>datos industriales y secretos comerciales</strong> (fórmulas, recetas, parámetros) se protegen por confidencialidad contractual y propiedad intelectual. Los <strong>datos operativos y de seguridad</strong> (logs, inventarios, mapas de red) son sensibles por otra razón: facilitan un ataque si se exponen.</p>
+            <p>En la industria 4.0 la integridad suele ser el atributo más delicado. Un dato de temperatura leído con retraso degrada la analítica; una consigna alterada puede producir un lote defectuoso o un accidente. Por eso los mecanismos de protección deben combinar cifrado en tránsito y en reposo, firmas y control de versiones de las recetas, y separación de funciones entre quien produce el dato y quien lo aprueba.</p>
+          </div>
+          <div class="card info">
+            <h3>Hallazgo central</h3>
+            <p>La organización protege razonablemente los datos cuando están en reposo en sistemas corporativos, pero la protección se degrada en el tramo OT: dispositivos que transmiten con protocolos heredados, credenciales embebidas en configuraciones y operadores que comparten estaciones de trabajo.</p>
+            <p style="margin-bottom:0">El punto más débil no es el cifrado, sino la <strong>autorización</strong>: quién puede leer qué y con qué propósito.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:26px">
+          <div class="card"><h3>Confidencialidad</h3><p>Cifrado TLS en los enlaces fábrica-nube, cifrado en reposo con claves gestionadas por el cliente, seudonimización de telemetría asociada a personas y clasificación de recetas como secreto comercial.</p></div>
+          <div class="card"><h3>Integridad</h3><p>Firma de firmware y de configuraciones, control de cambios con aprobación, verificación de comandos de escritura y detección de anomalías en consignas frente a la línea base histórica.</p></div>
+          <div class="card"><h3>Disponibilidad</h3><p>Operación local autónoma, replicación de datos en regiones, respaldo inmutable del historiador y pruebas periódicas de recuperación con objetivos de tiempo definidos.</p></div>
+        </div>
+
+        <h3 style="margin:34px 0 12px;font-size:19px">Desafíos de operar en múltiples jurisdicciones</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:22%">Desafío</th><th>Descripción</th><th style="width:32%">Implicación para la sala global</th></tr></thead>
+            <tbody>
+              <tr><td class="id">Transferencias internacionales</td><td>La telemetría, los datos de empleados y los logs pueden procesarse en centros de datos ubicados en otro país.</td><td>Requiere base jurídica y garantías específicas por destino: decisiones de adecuación, cláusulas contractuales tipo o reglas corporativas vinculantes.</td></tr>
+              <tr><td class="id">Localización de datos</td><td>Algunas jurisdicciones exigen que ciertos datos permanezcan en el territorio o se sometan a evaluación previa.</td><td>La arquitectura cloud debe poder segmentarse por región sin perder la visión global.</td></tr>
+              <tr><td class="id">Bases jurídicas distintas</td><td>El monitoreo de planta y de teletrabajo se apoya en intereses legítimos, consentimiento o cumplimiento legal según el país.</td><td>Una única política global no basta; se necesita una matriz de bases jurídicas por país.</td></tr>
+              <tr><td class="id">Derechos de los titulares</td><td>Plazos y procedimientos de acceso, rectificación o supresión difieren entre regímenes.</td><td>El flujo de datos debe permitir localizar y eliminar información personal de forma fiable.</td></tr>
+              <tr><td class="id">Notificación de brechas</td><td>Los plazos de notificación a autoridades y titulares varían (72 horas en el RGPD, otros plazos en Asia y América).</td><td>El plan de respuesta debe contemplar notificaciones paralelas y evidencia forense conservada.</td></tr>
+              <tr><td class="id">Terceros y subencargados</td><td>Integradores OT, proveedores cloud y fabricantes de equipos tratan datos por cuenta de Unilever.</td><td>Se requieren contratos de encargo, auditorías y control de subcontratación en cascada.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:26px">
+          <div class="card">
+            <h3>Medidas para que solo los autorizados usen la información</h3>
+            <p>El principio rector es que el acceso a la planta no se conceda por pertenecer a un equipo, sino por cumplir atributos verificables: rol, planta, turno, propósito y estado de la sesión. Sobre esa base se aplican mínimo privilegio, segregación de funciones y aprobación de doble control para acciones que alteran el proceso.</p>
+            <p style="margin-bottom:0">Complementan el modelo la autenticación multifactor resistente a phishing, la gestión de accesos privilegiados con bóveda de credenciales, el acceso justo a tiempo con caducidad automática, la revisión trimestral de permisos y el registro inmutable de cada acción remota con su autor y su contexto.</p>
+          </div>
+          <div class="card">
+            <h3>Riesgos de terceros</h3>
+            <p>El acceso de proveedores es el vector con mayor probabilidad de materializarse. La evaluación debe cubrir la postura de seguridad del proveedor, su cadena de subcontratación, la ubicación de sus centros de soporte y su capacidad de responder a incidentes. Ningún tercero debería tener acceso permanente: el acceso se abre para una tarea concreta, se supervisa y se cierra.</p>
+            <p style="margin-bottom:0">La evidencia disponible en el caso es insuficiente para afirmar que estos controles existan a escala global; por eso se clasifican como brecha y no como control existente.</p>
+          </div>
+        </div>
+
+        <div class="launch">
+          <div>
+            <h3>Matriz III · Protección de datos</h3>
+            <p>Clasificación de conjuntos de datos, riesgos de tratamiento, mecanismos CIA, desafíos internacionales, riesgos de terceros y controles de autorización, con hallazgos y recomendaciones.</p>
+          </div>
+          <a class="btn" href="#matriz-3">Abrir matriz →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTE IV ================= -->
+    <section class="view" id="view-parte-4" data-title="Parte IV · Controles de seguridad">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">IV</div>
+          <div>
+            <h2>Evaluación y propuesta de controles de seguridad</h2>
+            <div class="sub">Qué protege hoy Unilever, qué falta y en qué orden debe cerrarse</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="prose">
+            <p class="lede-2">Evaluar controles exige distinguir entre lo que está documentado, lo que está implementado y lo que está probado. El caso permite identificar un conjunto de medidas coherentes con un programa de seguridad corporativo —autenticación, cifrado, respaldo, monitoreo y concienciación—, pero no aporta evidencias de su eficacia en el entorno industrial.</p>
+            <p>Esa es precisamente la brecha más importante: los controles de IT no se traducen automáticamente a OT. Un antivirus no se instala en un PLC; un parche no se aplica sin ventana de parada; una política de contraseñas no protege una estación de ingeniería que comparte credenciales. La evaluación de eficacia en planta requiere instrumentos distintos: pruebas de penetración industrial, ejercicios de mesa con operaciones, revisión de configuraciones de red y medición de tiempos de detección y respuesta.</p>
+            <p>Los controles adicionales se priorizan por su capacidad de reducir los riesgos críticos y por su dependencia: no tiene sentido desplegar detección avanzada sin antes inventariar activos y segmentar la red. El plan resultante tiene tres olas, cada una con un criterio de salida verificable.</p>
+          </div>
+          <div class="card warn">
+            <h3>Limitación de la información disponible</h3>
+            <p>El resumen del caso no enumera los controles técnicos específicos ni sus resultados de pruebas. Por eso la matriz distingue tres estados: <strong>declarado</strong> (mencionado o inferido del enfoque del caso), <strong>parcial</strong> (existe en IT pero no se evidencia en OT) y <strong>propuesto</strong> (brecha identificada sin control equivalente).</p>
+            <p style="margin-bottom:0">Ningún control se clasifica como eficaz sin evidencia; la ausencia de información se trata como ausencia de garantía, no como ausencia de control.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:26px">
+          <div class="card risk"><span class="tag red">Brecha 1</span><h3>Segmentación OT/IT no verificable</h3><p>No se evidencia una arquitectura de zonas y conductos ni pruebas de aislamiento entre la red corporativa, la DMZ industrial y las redes de control.</p></div>
+          <div class="card risk"><span class="tag red">Brecha 2</span><h3>Control de acceso privilegiado insuficiente</h3><p>La sala global concentra privilegios sobre múltiples plantas; sin acceso justo a tiempo, aprobación dual y grabación de sesiones, una credencial comprometida equivale a un operador con acceso total.</p></div>
+          <div class="card risk"><span class="tag red">Brecha 3</span><h3>Sin visibilidad ni respuesta específica para OT</h3><p>El monitoreo corporativo no interpreta protocolos industriales ni detecta cambios anómalos de consignas, y no se describe un plan de respuesta adaptado a la planta.</p></div>
+          <div class="card risk"><span class="tag red">Brecha 4</span><h3>Cadena de suministro y firmware sin control</h3><p>No hay evidencia de verificación de integridad de firmware, inventario de versiones ni proceso de actualización seguro para los dispositivos industriales.</p></div>
+          <div class="card risk"><span class="tag red">Brecha 5</span><h3>Gobierno de terceros a escala global</h3><p>Los accesos de proveedores y su supervisión no están descritos con el detalle que exige una operación en decenas de países.</p></div>
+          <div class="card info"><span class="tag">Fortaleza</span><h3>Base corporativa aprovechable</h3><p>La organización ya cuenta con capacidades de identidad, cifrado, respaldo y concienciación que pueden extenderse a OT si se adaptan a sus restricciones de disponibilidad y seguridad física.</p></div>
+        </div>
+
+        <div class="launch">
+          <div>
+            <h3>Matriz IV · Controles, brechas y plan de tratamiento</h3>
+            <p>26 controles con tipo, riesgos mitigados, estado, prioridad, marco de referencia y método de verificación, más el plan de implementación por olas.</p>
+          </div>
+          <a class="btn" href="#matriz-4">Abrir matriz →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTE V ================= -->
+    <section class="view" id="view-parte-5" data-title="Parte V · Cumplimiento normativo">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">V</div>
+          <div>
+            <h2>Cumplimiento normativo y estándares internacionales</h2>
+            <div class="sub">Obligaciones legales, marcos voluntarios y evidencia necesaria para demostrar cumplimiento</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="prose">
+            <p class="lede-2">Unilever opera en más de setenta países y vende en casi todos. Eso significa que su sala de operaciones global no enfrenta un régimen regulatorio, sino una red de ellos, con obligaciones que se superponen y, a veces, se contradicen. La primera tarea de cumplimiento es separar lo que es ley de lo que es estándar adoptado voluntariamente.</p>
+            <p>Las <strong>obligaciones legales</strong> imponen deberes exigibles con sanciones: el RGPD y el RGPD del Reino Unido para los datos personales de empleados y clientes europeos; la LGPD en Brasil y su reglamento de transferencias internacionales; la POPIA en Sudáfrica; la DPDP de India con sus reglas de 2025; la CCPA/CPRA en California; la PIPL en China. A ellas se suman las normas de ciberseguridad de la UE —NIS2, con la manufactura entre los sectores cubiertos— y las reglas de productos conectados del Reglamento de Ciberresiliencia y del Reglamento de Maquinaria.</p>
+            <p>Los <strong>estándares voluntarios</strong> no generan sanciones directas, pero se han convertido en el lenguaje con el que clientes, auditores y aseguradoras evalúan la madurez: IEC 62443 para sistemas de automatización industrial, ISO/IEC 27001 para el sistema de gestión de seguridad, ISO/IEC 27701 para privacidad, NIST CSF 2.0 como marco de funciones, NIST SP 800-82 para seguridad OT y CIS Controls como catálogo de acciones priorizadas.</p>
+          </div>
+          <div class="card info">
+            <h3>Cómo leer la matriz de cumplimiento</h3>
+            <p>Cada fila indica si el requisito es legal o voluntario, la jurisdicción, el requisito concreto, su aplicabilidad al proyecto de Unilever, la evidencia disponible en el caso y la acción recomendada.</p>
+            <p style="margin-bottom:0">"Evidencia parcial" significa que la organización declara el control pero no lo demuestra; "no evidenciada" significa que el caso no permite afirmar su existencia.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:26px">
+          <div class="card"><span class="tag legal">Legal</span><h3>Protección de datos personales</h3><p>RGPD, RGPD UK, LGPD, POPIA, DPDP, CCPA/CPRA y PIPL. Aplican a empleados, biometría, video y monitoreo de teletrabajo. Exigen base jurídica, transparencia, minimización y transferencias con garantías.</p></div>
+          <div class="card"><span class="tag legal">Legal</span><h3>Ciberseguridad y productos</h3><p>NIS2 cubre la manufactura en la UE con deberes de gestión de riesgos y notificación de incidentes. El Reglamento de Ciberresiliencia impone requisitos a productos con elementos digitales; el de Maquinaria incorpora requisitos de seguridad digital.</p></div>
+          <div class="card"><span class="tag vol">Voluntario</span><h3>Marcos de gestión y técnica</h3><p>ISO/IEC 27001:2022, ISO/IEC 27701:2025, ISO 31000, IEC 62443, NIST CSF 2.0, NIST SP 800-82 y CIS Controls v8.1 aportan el método para gobernar, evaluar y mejorar.</p></div>
+        </div>
+
+        <div class="launch">
+          <div>
+            <h3>Matriz V · Cumplimiento normativo</h3>
+            <p>24 requisitos legales y estándares con jurisdicción, tipo, aplicabilidad, evidencia disponible, acciones recomendadas y prioridad.</p>
+          </div>
+          <a class="btn" href="#matriz-5">Abrir matriz →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONCLUSIONES ================= -->
+    <section class="view" id="view-conclusiones" data-title="Conclusiones y plan">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">✓</div>
+          <div>
+            <h2>Conclusiones y plan de acción</h2>
+            <div class="sub">Qué responder a la alta dirección y cómo llegar a un "sí" verificable</div>
+          </div>
+        </div>
+        <div class="verdict" style="margin-bottom:26px">
+          <div class="vt">Conclusión</div>
+          <h3>Unilever no cuenta todavía con las condiciones para operar una sala de operaciones virtual global sin restricciones.</h3>
+          <p>La transformación está bien orientada y la organización dispone de capacidades corporativas de seguridad, pero el caso no demuestra que esas capacidades se hayan trasladado al entorno industrial. Faltan evidencias de segmentación, de control de accesos privilegiados, de monitoreo específico para OT y de gobierno de terceros. El riesgo residual es alto y se concentra en los puentes entre IT y OT.</p>
+          <div class="stat">Recomendación: autorizar un piloto de alcance limitado y solo lectura</div>
+        </div>
+
+        <div class="prose" style="max-width:900px">
+          <p>La respuesta responsable no es rechazar el proyecto, sino condicionarlo. La sala global puede iniciar operaciones en un modelo de observación —visibilidad y diagnóstico, sin capacidad de escritura sobre el proceso— mientras se cierran las brechas. La capacidad de control remoto debería habilitarse por planta, una vez que cada instalación demuestre que cumple las condiciones de viabilidad y que puede operar de forma autónoma si se pierde el enlace.</p>
+          <p>Este enfoque tiene una ventaja adicional de gobernanza: convierte la expansión en una decisión basada en evidencia y no en el calendario. Cada planta se incorpora cuando supera su prueba, no cuando llega la fecha del proyecto.</p>
+        </div>
+
+        <h3 style="margin:32px 0 12px;font-size:19px">Plan de implementación por olas</h3>
+        <div class="road">
+          <div class="ph">
+            <h4>Ola 1 · 0 a 3 meses</h4>
+            <strong>Fundamentos y visibilidad</strong>
+            <ul>
+              <li>Descubrimiento completo de activos OT y diagrama de red</li>
+              <li>Modelo de zonas y conductos y segmentación de la DMZ industrial</li>
+              <li>Inventario de cuentas privilegiadas y de accesos de proveedores</li>
+              <li>Registro de tratamientos y matriz de bases jurídicas por país</li>
+              <li>Sala global en modo solo lectura con grabación de sesiones</li>
+            </ul>
+          </div>
+          <div class="ph">
+            <h4>Ola 2 · 3 a 9 meses</h4>
+            <strong>Control y detección</strong>
+            <ul>
+              <li>Acceso justo a tiempo con aprobación dual y MFA resistente a phishing</li>
+              <li>Monitoreo pasivo de tráfico industrial y detección de anomalías en consignas</li>
+              <li>Proceso de actualización firmada de firmware y verificación de integridad</li>
+              <li>Contratos de terceros con derechos de auditoría y notificación</li>
+              <li>Evaluación de impacto en protección de datos y mecanismos de transferencia</li>
+            </ul>
+          </div>
+          <div class="ph">
+            <h4>Ola 3 · 9 a 18 meses</h4>
+            <strong>Resiliencia y mejora continua</strong>
+            <ul>
+              <li>Pruebas de penetración en OT y ejercicios de respuesta con operaciones</li>
+              <li>Operación local autónoma probada en cada planta</li>
+              <li>Auditoría interna y certificación bajo IEC 62443 e ISO/IEC 27001</li>
+              <li>Habilitación progresiva de control remoto por planta</li>
+              <li>Cuadro de mando de métricas de riesgo y cumplimiento</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:34px 0 12px;font-size:19px">Indicadores para verificar la eficacia</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:36%">Indicador</th><th>Qué demuestra</th><th style="width:18%">Meta sugerida</th></tr></thead>
+            <tbody>
+              <tr><td class="id">Cobertura del inventario OT</td><td>Que la organización conoce todos los dispositivos conectados a sus redes de control.</td><td>≥ 98 % de activos identificados</td></tr>
+              <tr><td class="id">Sesiones privilegiadas supervisadas</td><td>Que todo acceso remoto queda grabado, aprobado y atribuible a una persona.</td><td>100 %</td></tr>
+              <tr><td class="id">Tiempo medio de detección de anomalías en OT</td><td>Que el monitoreo industrial funciona y produce alertas útiles.</td><td>&lt; 30 minutos</td></tr>
+              <tr><td class="id">Pruebas de operación local</td><td>Que la planta puede seguir operando sin la sala global.</td><td>Anual, con resultado satisfactorio</td></tr>
+              <tr><td class="id">Revisión de accesos de terceros</td><td>Que ningún proveedor conserva privilegios sin justificación vigente.</td><td>Trimestral, 100 % revisado</td></tr>
+              <tr><td class="id">Tiempo de recuperación del historiador</td><td>Que los respaldos son utilizables y cumplen los objetivos de continuidad.</td><td>&lt; 4 horas</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="foot">
+          <span>Informe ejecutivo GRC · Gabriel Mosquera · Grupo 1S3231</span>
+          <span>Tópicos Especiales I · Profesor Eduardo Snape</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REFERENCIAS ================= -->
+    <section class="view" id="view-referencias" data-title="Referencias">
+      <div class="wrap" style="padding-top:48px">
+        <div class="sec-head">
+          <div class="sec-num">§</div>
+          <div>
+            <h2>Referencias y fuentes</h2>
+            <div class="sub">Normas, marcos y fuentes oficiales consultadas para el análisis</div>
+          </div>
+        </div>
+        <ol class="refs">
+          <li>Harvard Business School. (2025). <em>Unilever: Trabajo remoto en la fabricación</em> (Caso 625-S11). HBS Publishing.</li>
+          <li>International Organization for Standardization. (2022). <em>ISO/IEC 27001:2022 · Seguridad de la información, ciberseguridad y protección de la privacidad — Sistemas de gestión de la seguridad de la información — Requisitos</em>. <span class="u">https://www.iso.org/standard/82875.html</span></li>
+          <li>ISO. (2024). <em>ISO/IEC 27001:2022/Amd 1:2024 · Cambios por acción climática</em>. <span class="u">https://www.iso.org/standard/88435.html</span></li>
+          <li>ISO. (2025). <em>ISO/IEC 27701:2025 · Sistemas de gestión de la privacidad</em>. <span class="u">https://www.iso.org/standard/27701</span></li>
+          <li>ISO. (2018). <em>ISO 31000:2018 · Gestión del riesgo — Directrices</em>. <span class="u">https://www.iso.org/standard/65694.html</span></li>
+          <li>International Society of Automation. (s. f.). <em>ISA/IEC 62443 Series of Standards</em>. <span class="u">https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards</span></li>
+          <li>International Electrotechnical Commission. (2025). <em>IEC PAS 62443-1-6:2025</em>. <span class="u">https://webstore.iec.ch/en/publication/102885</span></li>
+          <li>National Institute of Standards and Technology. (2024). <em>The NIST Cybersecurity Framework (CSF) 2.0</em>. <span class="u">https://www.nist.gov/cyberframework</span></li>
+          <li>Stouffer, K., et al. (2023). <em>NIST SP 800-82 Rev. 3 · Guide to Operational Technology (OT) Security</em>. <span class="u">https://csrc.nist.gov/pubs/sp/800/82/r3/final</span></li>
+          <li>Center for Internet Security. (2024). <em>CIS Critical Security Controls v8.1</em>. <span class="u">https://www.cisecurity.org/controls</span></li>
+          <li>Unión Europea. (2016). <em>Reglamento (UE) 2016/679 · RGPD</em>. <span class="u">https://eur-lex.europa.eu/eli/reg/2016/679/oj</span></li>
+          <li>Unión Europea. (2022). <em>Directiva (UE) 2022/2555 · NIS2</em>. <span class="u">https://eur-lex.europa.eu/eli/dir/2022/2555/oj</span></li>
+          <li>Unión Europea. (2024). <em>Reglamento (UE) 2024/2847 · Ciberresiliencia</em>. <span class="u">https://eur-lex.europa.eu/eli/reg/2024/2847/oj</span></li>
+          <li>Unión Europea. (2023). <em>Reglamento (UE) 2023/2854 · Data Act</em>. <span class="u">https://eur-lex.europa.eu/eli/reg/2023/2854/oj</span></li>
+          <li>Unión Europea. (2023). <em>Reglamento (UE) 2023/1230 · Maquinaria</em>. <span class="u">https://eur-lex.europa.eu/eli/reg/2023/1230/oj</span></li>
+          <li>Brasil. (2018). <em>Lei nº 13.709 · LGPD</em>; ANPD. (2024). <em>Resolución CD/ANPD nº 19 · Transferencia internacional de datos</em>. <span class="u">https://www.gov.br/anpd/</span></li>
+          <li>Sudáfrica. (2013). <em>Protection of Personal Information Act 4 of 2013 · POPIA</em>. <span class="u">https://www.gov.za/documents/protection-personal-information-act</span></li>
+          <li>India. (2023). <em>Digital Personal Data Protection Act</em>; MeitY. (2025). <em>DPDP Rules, 2025</em> (notificadas en noviembre de 2025). <span class="u">https://www.meity.gov.in/</span></li>
+          <li>California. (2018, enmendada por la CPRA en 2020). <em>CCPA/CPRA</em>. <span class="u">https://oag.ca.gov/privacy/ccpa</span></li>
+          <li>China. (2021). <em>Personal Information Protection Law · PIPL</em>. <span class="u">http://www.npc.gov.cn/</span></li>
+          <li>Information Commissioner's Office. (s. f.). <em>UK GDPR y Data Protection Act 2018</em>. <span class="u">https://ico.org.uk/</span></li>
+          <li>MITRE. (s. f.). <em>ATT&amp;CK for ICS</em>. <span class="u">https://attack.mitre.org/matrices/ics/</span></li>
+        </ol>
+        <p style="font-size:12.5px;color:var(--muted);max-width:820px;margin-top:18px">Nota metodológica: el caso de Harvard se utiliza como fuente del escenario, no como texto reproducido. Las valoraciones de probabilidad e impacto son cualitativas y se basan en la información disponible en el resumen del caso; requieren validación con datos internos de Unilever. Las fechas y alcances normativos se verificaron a diciembre de 2026.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MATRICES ================= -->
+<div class="matrix" id="matriz-1" role="dialog" aria-modal="true" aria-labelledby="mx1-title">
+  <div class="mx-top">
+    <div><div class="mt" id="mx1-title">Matriz I · Inventario y clasificación de activos</div><div class="ms">22 activos · criticidad, valoración CIA y dependencias</div></div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="#parte-1">← Volver al informe</a>
+  </div>
+  <div class="mx-tools">
+    <input type="search" id="q1" placeholder="Buscar activo, tipo o dependencia…" aria-label="Buscar en la matriz de activos">
+    <select id="f1" aria-label="Filtrar por criticidad"><option value="">Toda criticidad</option><option>Crítico</option><option>Alto</option><option>Medio</option></select>
+    <button class="btn small dark" data-csv="1">Exportar CSV</button>
+    <button class="btn small dark" onclick="window.print()">Imprimir</button>
+    <span class="mx-count" id="c1"></span>
+  </div>
+  <div class="mx-body">
+    <div class="mx-legend">
+      <span><span class="dot" style="background:#A62B22"></span>Crítico</span>
+      <span><span class="dot" style="background:#C4632A"></span>Alto</span>
+      <span><span class="dot" style="background:#C9A227"></span>Medio</span>
+      <span>C · Confidencialidad · I · Integridad · D · Disponibilidad (1 bajo – 3 alto)</span>
+    </div>
+    <div class="table-wrap"><table id="t1"></table></div>
+    <h3 style="margin:30px 0 10px;font-size:17px">Tipos de información y clasificación de sensibilidad</h3>
+    <div class="table-wrap"><table id="t1b"></table></div>
+  </div>
+</div>
+
+<div class="matrix" id="matriz-2" role="dialog" aria-modal="true" aria-labelledby="mx2-title">
+  <div class="mx-top">
+    <div><div class="mt" id="mx2-title">Matriz II · Evaluación de riesgos de seguridad</div><div class="ms">14 riesgos · amenaza, vulnerabilidad, probabilidad, impacto y nivel</div></div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="#parte-2">← Volver al informe</a>
+  </div>
+  <div class="mx-tools">
+    <input type="search" id="q2" placeholder="Buscar riesgo, activo o amenaza…" aria-label="Buscar en la matriz de riesgos">
+    <select id="f2" aria-label="Filtrar por nivel de riesgo"><option value="">Todo nivel</option><option>Crítico</option><option>Alto</option><option>Medio</option><option>Bajo</option></select>
+    <button class="btn small dark" data-csv="2">Exportar CSV</button>
+    <button class="btn small dark" onclick="window.print()">Imprimir</button>
+    <span class="mx-count" id="c2"></span>
+  </div>
+  <div class="mx-body">
+    <div class="mx-legend">
+      <span><span class="dot" style="background:#A62B22"></span>Crítico 20-25</span>
+      <span><span class="dot" style="background:#C4632A"></span>Alto 12-19</span>
+      <span><span class="dot" style="background:#C9A227"></span>Medio 6-11</span>
+      <span><span class="dot" style="background:#4E9F7A"></span>Bajo 1-5</span>
+    </div>
+    <div class="table-wrap"><table id="t2"></table></div>
+  </div>
+</div>
+
+<div class="matrix" id="matriz-3" role="dialog" aria-modal="true" aria-labelledby="mx3-title">
+  <div class="mx-top">
+    <div><div class="mt" id="mx3-title">Matriz III · Protección de datos</div><div class="ms">Clasificación, tratamiento, CIA, transferencias internacionales y terceros</div></div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="#parte-3">← Volver al informe</a>
+  </div>
+  <div class="mx-tools">
+    <input type="search" id="q3" placeholder="Buscar dato, riesgo o control…" aria-label="Buscar en la matriz de datos">
+    <select id="f3" aria-label="Filtrar por categoría"><option value="">Toda categoría</option><option>Datos personales</option><option>Datos industriales</option><option>Datos operativos</option><option>Transversal</option></select>
+    <button class="btn small dark" data-csv="3">Exportar CSV</button>
+    <button class="btn small dark" onclick="window.print()">Imprimir</button>
+    <span class="mx-count" id="c3"></span>
+  </div>
+  <div class="mx-body">
+    <div class="table-wrap"><table id="t3"></table></div>
+    <h3 style="margin:30px 0 10px;font-size:17px">Mecanismos de protección por atributo</h3>
+    <div class="table-wrap"><table id="t3b"></table></div>
+  </div>
+</div>
+
+<div class="matrix" id="matriz-4" role="dialog" aria-modal="true" aria-labelledby="mx4-title">
+  <div class="mx-top">
+    <div><div class="mt" id="mx4-title">Matriz IV · Controles de seguridad y plan de tratamiento</div><div class="ms">26 controles · estado, riesgos mitigados, prioridad y verificación</div></div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="#parte-4">← Volver al informe</a>
+  </div>
+  <div class="mx-tools">
+    <input type="search" id="q4" placeholder="Buscar control, riesgo o marco…" aria-label="Buscar en la matriz de controles">
+    <select id="f4" aria-label="Filtrar por estado"><option value="">Todo estado</option><option>Declarado</option><option>Parcial</option><option>Propuesto</option></select>
+    <button class="btn small dark" data-csv="4">Exportar CSV</button>
+    <button class="btn small dark" onclick="window.print()">Imprimir</button>
+    <span class="mx-count" id="c4"></span>
+  </div>
+  <div class="mx-body">
+    <div class="mx-legend">
+      <span><span class="dot" style="background:#175CD3"></span>Declarado: mencionado o inferido del caso</span>
+      <span><span class="dot" style="background:#B54708"></span>Parcial: existe en IT, no evidenciado en OT</span>
+      <span><span class="dot" style="background:#A62B22"></span>Propuesto: brecha sin control equivalente</span>
+    </div>
+    <div class="table-wrap"><table id="t4"></table></div>
+  </div>
+</div>
+
+<div class="matrix" id="matriz-5" role="dialog" aria-modal="true" aria-labelledby="mx5-title">
+  <div class="mx-top">
+    <div><div class="mt" id="mx5-title">Matriz V · Cumplimiento normativo y estándares</div><div class="ms">24 requisitos · obligación legal, marco voluntario, aplicabilidad y evidencia</div></div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="#parte-5">← Volver al informe</a>
+  </div>
+  <div class="mx-tools">
+    <input type="search" id="q5" placeholder="Buscar norma, requisito o jurisdicción…" aria-label="Buscar en la matriz de cumplimiento">
+    <select id="f5" aria-label="Filtrar por tipo"><option value="">Todo tipo</option><option>Legal</option><option>Voluntario</option></select>
+    <button class="btn small dark" data-csv="5">Exportar CSV</button>
+    <button class="btn small dark" onclick="window.print()">Imprimir</button>
+    <span class="mx-count" id="c5"></span>
+  </div>
+  <div class="mx-body">
+    <div class="table-wrap"><table id="t5"></table></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================ DATOS ============================ */
+const A = [
+  ["A-01","PLC de línea de producción","OT · Control","Planta","Crítico",2,3,3,"Ejecuta la lógica de control; una alteración afecta el producto y la seguridad física.","DCS, SCADA, estación de ingeniería, MES"],
+  ["A-02","DCS de proceso continuo","OT · Control","Planta","Crítico",2,3,3,"Gobierna procesos continuos; su indisponibilidad detiene la línea completa.","PLC, SCADA, historiador, sensores"],
+  ["A-03","SCADA y HMI de planta","OT · Supervisión","Planta","Crítico",2,3,3,"Punto de supervisión y mando local; comprometerlo da control visual y operativo.","PLC, DCS, red de planta, estación de ingeniería"],
+  ["A-04","Estaciones de ingeniería","OT · Programación","Planta","Crítico",3,3,2,"Permiten reprogramar controladores y desactivar protecciones; alto valor para un atacante.","PLC, DCS, repositorio de proyectos, red OT"],
+  ["A-05","MES · Sistema de ejecución de manufactura","IT/OT","Planta y corporativo","Crítico",3,3,2,"Orquesta órdenes, recetas y trazabilidad; conecta el negocio con el piso de planta.","SCADA, ERP, historiador, calidad"],
+  ["A-06","Historiador de procesos","IT/OT","DMZ industrial","Crítico",3,2,3,"Concentra series históricas de proceso; es fuente de analítica y evidencia.","PLC, SCADA, MES, nube, respaldos"],
+  ["A-07","Sensores y actuadores IIoT","OT · Campo","Planta","Alto",1,3,3,"Generan y ejecutan acciones físicas; su integridad prevalece sobre la confidencialidad.","Gateways, PLC, DCS"],
+  ["A-08","Gateways de protocolo industrial","OT · Borde","Planta y DMZ","Crítico",2,3,2,"Traducen protocolos heredados a IP y son el puente entre OT e IT.","PLC, SCADA, historiador, DMZ, nube"],
+  ["A-09","DMZ industrial y firewall","Red","Borde de planta","Crítico",1,3,3,"Único punto de control entre redes corporativas y de control.","Red corporativa, jump host, gateways"],
+  ["A-10","Servidor de salto (jump host)","IT · Acceso","Borde","Crítico",3,3,2,"Concentra sesiones privilegiadas hacia múltiples plantas.","Directorio de identidades, VPN, red OT"],
+  ["A-11","Plataforma cloud de datos industriales","IT · Nube","Nube multirregión","Crítico",3,3,2,"Almacena y procesa telemetría, recetas y datos de calidad de todas las plantas.","Gateways, historiador, analítica, sala global"],
+  ["A-12","Analítica y mantenimiento predictivo","IT · Analítica","Nube","Alto",3,2,1,"Consume datos de proceso y produce recomendaciones de mantenimiento.","Plataforma cloud, historiador, modelos"],
+  ["A-13","Gemelo digital y simulación","IT · Modelado","Nube","Alto",3,2,1,"Replica procesos para optimizar; su manipulación distorsiona decisiones.","Plataforma cloud, analítica, MES"],
+  ["A-14","Sala de operaciones virtual global","Personas y IT","Centro global","Crítico",3,3,3,"Supervisa y controla instalaciones en varios países; concentra privilegios.","Directorio, jump host, VPN, plataforma cloud"],
+  ["A-15","Directorio de identidades y MFA","IT · Identidad","Corporativo","Crítico",3,3,3,"Si falla, nadie puede autenticarse; si se compromete, se abre toda la operación.","Todos los sistemas corporativos y de acceso remoto"],
+  ["A-16","Red corporativa y estaciones de trabajo","IT","Corporativo","Alto",3,2,2,"Vía habitual de entrada de phishing y ransomware hacia la planta.","DMZ, correo, directorio, VPN"],
+  ["A-17","Enlaces WAN, MPLS y VPN","Red","Global","Crítico",2,3,3,"Sostienen la comunicación fábrica-nube y la administración remota.","Gateways, sala global, nube, proveedores"],
+  ["A-18","Sistemas de RRHH y nómina","IT · Personas","Corporativo","Alto",3,2,1,"Contienen datos personales y salariales de toda la plantilla.","Directorio, ERP, plataforma de nómina"],
+  ["A-19","Control de acceso físico y videovigilancia","OT/IT","Plantas","Alto",3,2,2,"Procesan biometría y video; también controlan puertas de áreas críticas.","Sistemas de seguridad física, RRHH"],
+  ["A-20","Servidor de respaldos","IT · Continuidad","Corporativo","Crítico",2,3,3,"Única garantía de recuperación ante ransomware o borrado.","Sistemas de planta y corporativos"],
+  ["A-21","Portales de proveedores OT","IT · Terceros","Global","Alto",3,2,2,"Canal de soporte de fabricantes de equipos y integradores.","Jump host, VPN, red OT"],
+  ["A-22","Repositorio de recetas y fórmulas","Información","Corporativo","Crítico",3,3,1,"Contiene la propiedad intelectual del producto y parámetros de fabricación.","MES, ERP, plataforma cloud, ingeniería"]
+];
+
+const A_INFO = [
+  ["I-01","Telemetría de proceso","Temperatura, presión, caudal, velocidad, consumo","Confidencial","Media","Revela capacidad instalada y parámetros de operación; su integridad es crítica para la calidad."],
+  ["I-02","Recetas y fórmulas","Composiciones, proporciones, parámetros de mezcla","Secreto comercial","Muy alta","Ventaja competitiva de la marca; una fuga es irreparable comercialmente."],
+  ["I-03","Órdenes de producción y planificación","Lotes, calendarios, prioridades","Confidencial","Media","Permite inferir volúmenes, márgenes y lanzamientos."],
+  ["I-04","Calidad y trazabilidad","Resultados de laboratorio, genealogía de lote","Confidencial · Regulada","Alta","Soporta retiros de producto y auditorías regulatorias."],
+  ["I-05","Mantenimiento e inventario de activos","Órdenes, versiones de firmware, planos","Interna","Media","Un mapa de activos facilita el reconocimiento del atacante."],
+  ["I-06","Logs y eventos de seguridad","Autenticaciones, cambios de configuración","Restringida","Alta","Evidencia forense; su ausencia impide atribuir incidentes."],
+  ["I-07","Datos personales de empleados","Turnos, nómina, salud ocupacional","Personal","Alta","Activa obligaciones de protección de datos y derechos de los titulares."],
+  ["I-08","Biometría y video de planta","Huella, reconocimiento facial, grabaciones","Personal sensible","Muy alta","Requiere base jurídica reforzada, evaluación de impacto y retención limitada."],
+  ["I-09","Credenciales y secretos","Contraseñas, claves API, certificados","Restringida","Crítica","Un secreto expuesto anula cualquier otro control de acceso."],
+  ["I-10","Datos financieros y de proveedores","Costos, contratos, facturación","Confidencial","Alta","Riesgo de fraude y de divulgación de condiciones comerciales."]
+];
+
+const R = [
+  ["R-01","Toma de control remoto con credenciales comprometidas","Sala global, directorio de identidades y jump host","Phishing dirigido, fatiga de MFA o robo de sesión por actores criminales o patrocinados","MFA débil, cuentas privilegiadas compartidas y ausencia de aprobación dual",4,5,"Controles","MFA declarado; resto no evidenciado","Mitigar: autenticación resistente a phishing, PAM, acceso justo a tiempo, grabación de sesión"],
+  ["R-02","Manipulación de consignas y setpoints por sesión remota","PLC, DCS y SCADA","Atacante con sesión válida o intermediario en el enlace","Falta de verificación de comandos, ausencia de detección de anomalías en OT",3,5,"Controles","Monitoreo corporativo sin visibilidad de protocolos industriales","Mitigar: control de integridad de comandos, detección pasiva, aprobación dual"],
+  ["R-03","Ransomware propagado desde IT hacia OT","MES, historiador, servidores de dominio y estaciones de trabajo","Ransomware con movimiento lateral desde la red corporativa","Segmentación no verificada y respaldos accesibles desde la red corporativa",4,5,"Controles","Respaldo declarado; segmentación no evidenciada","Mitigar: zonas y conductos, respaldo inmutable, recuperación en frío"],
+  ["R-04","Exfiltración de propiedad intelectual y recetas","Repositorio de fórmulas, historiador y plataforma cloud","Espionaje industrial, insider o proveedor con acceso amplio","Clasificación incompleta y ausencia de DLP en entornos de planta",3,5,"Controles","Cifrado declarado; DLP no evidenciado","Mitigar: clasificación, DLP, seudonimización, control de exportación"],
+  ["R-05","Compromiso de terceros con acceso remoto permanente","Portales de proveedores, jump host y red OT","Proveedor comprometido o cuenta de soporte sin supervisión","Accesos permanentes, cuentas genéricas y ausencia de supervisión de sesión",4,4,"Controles","Contratos y evaluación no evidenciados","Mitigar: acceso temporal, cuentas nominales, supervisión y auditoría contractual"],
+  ["R-06","Pérdida de visibilidad y control por fallo de conectividad","Enlaces WAN/VPN, plataforma cloud y sala global","Fallo de proveedor, corte de enlace o ataque de denegación de servicio","Dependencia de la nube sin operación local autónoma probada",3,4,"Controles","Continuidad no evidenciada","Mitigar: modo local autónomo, enlaces redundantes y pruebas de conmutación"],
+  ["R-07","Malware en estaciones de ingeniería por medios extraíbles","Estaciones de ingeniería y equipos de programación","USB infectado, equipo de contratista o software no autorizado","Ausencia de control de medios y de EDR compatible con OT",3,5,"Controles","Antivirus corporativo parcial","Mitigar: control de medios, EDR industrial y estaciones dedicadas"],
+  ["R-08","Fuga de datos personales de empleados desde sistemas en la nube","RRHH, nómina, control de acceso y video","Error de configuración, insider o compromiso de cuenta","Permisos excesivos y ausencia de revisión de accesos",3,4,"Controles","Cifrado declarado; gobierno de datos parcial","Mitigar: mínimo privilegio, registro de tratamientos, monitoreo de accesos"],
+  ["R-09","Tratamiento desproporcionado de datos de monitoreo","Video de planta, control de acceso y teletrabajo","Uso excesivo o no informado de datos de vigilancia","Base jurídica insuficiente y ausencia de evaluación de impacto",3,3,"Controles","Políticas corporativas parciales","Mitigar: evaluación de impacto, minimización y transparencia"],
+  ["R-10","Transferencia internacional sin garantías adecuadas","Plataforma cloud multirregión y proveedores","Procesamiento en jurisdicciones sin base jurídica o garantías","Arquitectura global sin mapa de flujos ni cláusulas contractuales tipo",4,3,"Controles","Contratos estándar no evidenciados","Mitigar: mapa de flujos, decisiones de adecuación, SCC y BCR"],
+  ["R-11","Dispositivos IIoT y gateways con configuración insegura","Gateways, sensores y dispositivos de campo","Escaneo de internet, explotación de credenciales por defecto","Firmware sin actualizar, puertos expuestos y protocolos sin cifrar",4,4,"Controles","Hardening no evidenciado","Mitigar: inventario, hardening, segmentación y monitoreo pasivo"],
+  ["R-12","Cadena de suministro de software y firmware comprometida","Gateways, PLC y herramientas de ingeniería","Actualización falsa o dependencia comprometida","Ausencia de firma y verificación de integridad de firmware",3,5,"Controles","No evidenciado","Mitigar: firma de firmware, verificación de origen y repositorio controlado"],
+  ["R-13","Denegación de servicio sobre enlaces o servicios cloud","Enlaces WAN, plataforma cloud y sala global","Inundación de tráfico o abuso de recursos","Capacidad de mitigación DDoS no evidenciada",2,4,"Controles","Parcial en servicios corporativos","Mitigar: protección DDoS, límites de tasa y redundancia"],
+  ["R-14","Falta de trazabilidad de acciones remotas","Sala global, jump host y sistemas de control","Operador legítimo o atacante que actúa sin dejar evidencia","Registro incompleto, relojes desincronizados y ausencia de grabación",4,3,"Controles","Logs corporativos parciales","Mitigar: registro centralizado, sincronización horaria y grabación de sesiones"]
+];
+
+const P = [
+  ["P-01","Telemetría de proceso","Datos industriales","Confidencial","Exposición en almacenamiento cloud mal configurado","Cifrado en tránsito y en reposo, seudonimización","Revisar configuración de almacenamiento y gestión de claves por región"],
+  ["P-02","Recetas y fórmulas","Datos industriales","Secreto comercial","Exfiltración por insider o proveedor","Cifrado, control de acceso, firma de versiones","Clasificar como secreto comercial y aplicar DLP en exportaciones"],
+  ["P-03","Datos de calidad y trazabilidad","Datos industriales","Confidencial · Regulada","Manipulación de resultados de lote","Flujo de aprobación, firma electrónica","Auditar cambios en registros de calidad y conservar evidencia"],
+  ["P-04","Datos de empleados","Datos personales","Alta","Transferencia sin base jurídica ni garantías","Registro de tratamientos, cláusulas contractuales tipo","Mapa de flujos por país y base jurídica documentada"],
+  ["P-05","Biometría de acceso","Datos personales","Muy alta","Tratamiento desproporcionado y retención excesiva","Evaluación de impacto, minimización, cifrado","Revisar necesidad, plazo de conservación y alternativas no biométricas"],
+  ["P-06","Video de planta","Datos personales","Alta","Vigilancia excesiva y acceso no autorizado","Avisos, control de acceso, retención limitada","Definir finalidad, zonas permitidas y plazo de borrado"],
+  ["P-07","Logs de seguridad","Datos operativos","Restringida","Fuga que revele topología y defensas","Acceso restringido, cifrado, retención definida","Separar logs de seguridad de los operativos y proteger su integridad"],
+  ["P-08","Credenciales y secretos","Datos operativos","Crítica","Secretos embebidos en gateways y scripts","Bóveda de secretos, rotación, certificados","Inventariar secretos y eliminar credenciales por defecto"],
+  ["P-09","Inventario de activos y planos de red","Datos operativos","Restringida","Reconocimiento previo a un ataque","Clasificación y acceso por necesidad de conocer","Restringir el inventario técnico y marcarlo como información sensible"],
+  ["P-10","Datos de mantenimiento predictivo","Datos industriales","Confidencial","Revelación de debilidades y fallas recurrentes","Agregación, acceso restringido","Separar datos de diagnóstico de los datos de desempeño"],
+  ["P-11","Datos de proveedores","Datos personales y contractuales","Confidencial","Transferencia a terceros sin contrato de encargo","Contratos de encargo, auditoría","Actualizar contratos con cláusulas de protección de datos"],
+  ["P-12","Monitoreo de teletrabajo","Datos personales","Alta","Vigilancia desproporcionada del desempeño","Proporcionalidad, transparencia","Evaluación de impacto y consulta a representación laboral"],
+  ["P-13","Modelos y datos del gemelo digital","Datos industriales","Confidencial","Manipulación del modelo y decisiones erróneas","Control de versiones, validación","Aprobar cambios de modelo con doble revisión"],
+  ["P-14","Copias de respaldo","Datos operativos","Crítica","Cifrado por ransomware o borrado","Inmutabilidad, aislamiento, pruebas de restauración","Verificar restauración trimestral y separar la copia de la red"],
+  ["P-15","Metadatos de sesión remota","Datos personales y operativos","Restringida","Pérdida de trazabilidad de acciones","Registro inmutable, sincronización horaria","Conservar registros según plazo legal y proteger su integridad"],
+  ["P-16","Datos financieros y de facturación","Datos financieros","Confidencial","Fraude por segregación insuficiente","Segregación de funciones, aprobaciones","Revisar matrices de aprobación en el ERP"]
+];
+
+const P_MEC = [
+  ["Confidencialidad","Cifrado en tránsito y en reposo, seudonimización, clasificación y DLP","TLS 1.2+, claves gestionadas por el cliente, tokenización","Política de clasificación, acuerdos de confidencialidad","% de datos clasificados y cifrados"],
+  ["Integridad","Firma de firmware y recetas, control de cambios, verificación de comandos","Firma digital, checksum, detección de anomalías","Aprobación de cambios y segregación de funciones","% de cambios aprobados y alertas validadas"],
+  ["Disponibilidad","Operación local autónoma, replicación, respaldo inmutable","Clústeres, respaldo air-gapped, redundancia de enlaces","Plan de continuidad y pruebas de recuperación","RTO/RPO cumplidos en simulacros"],
+  ["Autorización e identidad","Acceso basado en atributos, mínimo privilegio, acceso justo a tiempo","PAM, MFA resistente a phishing, SSO","Revisión trimestral de accesos y segregación de funciones","% de cuentas revisadas y aprobadas"],
+  ["Trazabilidad","Registro inmutable de acciones y sesiones","SIEM, grabación de sesión, NTP","Política de retención y cadena de custodia","% de sesiones registradas y tiempo de consulta"]
+];
+
+const C = [
+  ["C-01","Autenticación multifactor en accesos remotos","Preventivo","R-01, R-05","Declarado",1,"ISO 27001 A.8.5 · NIST PR.AA","% de cuentas con MFA resistente a phishing"],
+  ["C-02","VPN corporativa para acceso remoto","Preventivo","R-01, R-05","Parcial",1,"ISO 27001 A.6.7 · IEC 62443-3-3 SR 1.13","Revisión de configuración y prueba de túnel dividido"],
+  ["C-03","Cifrado en tránsito (TLS)","Preventivo","R-02, R-10","Declarado",2,"ISO 27001 A.8.24","Escaneo de cifrado e inventario de protocolos heredados"],
+  ["C-04","Cifrado en reposo","Preventivo","R-04, R-08","Declarado",2,"ISO 27001 A.8.24","Auditoría de claves y cobertura por base de datos"],
+  ["C-05","Segmentación de red y DMZ industrial","Preventivo","R-03, R-11","Propuesto",1,"IEC 62443-3-3 SR 5.1 · NIST PR.IR","Prueba de aislamiento entre IT y OT"],
+  ["C-06","Firewall industrial con inspección de protocolos","Preventivo","R-02, R-11","Propuesto",1,"IEC 62443-3-3 SR 5.2","Revisión de reglas y pruebas de bypass"],
+  ["C-07","Descubrimiento e inventario de activos OT","Preventivo","Todos","Propuesto",1,"IEC 62443-2-1 · CIS 1","% de activos identificados frente al censo físico"],
+  ["C-08","Gestión de parches OT con ventanas de parada","Preventivo","R-12","Parcial",2,"ISO 27001 A.8.8 · IEC 62443-2-3","% de parches críticos aplicados en plazo"],
+  ["C-09","EDR compatible con estaciones de ingeniería","Preventivo","R-07","Parcial",2,"ISO 27001 A.8.7","Cobertura de EDR en estaciones de planta"],
+  ["C-10","Control de medios extraíbles","Preventivo","R-07","Propuesto",2,"ISO 27001 A.7.10 · CIS 10","Puertos bloqueados y excepciones documentadas"],
+  ["C-11","Respaldo y restauración probada","Correctivo","R-03","Declarado",1,"ISO 27001 A.8.13","Prueba de restauración con RTO medido"],
+  ["C-12","Respaldo inmutable y aislado de la red","Correctivo","R-03","Propuesto",1,"NIST PR.DS · CIS 11","Copia no accesible desde la red corporativa"],
+  ["C-13","Detección pasiva de intrusiones en OT","Detectivo","R-02, R-11","Propuesto",1,"IEC 62443-3-3 SR 6.1 · NIST DE.CM","Alertas validadas por el equipo de planta"],
+  ["C-14","SIEM y correlación de eventos","Detectivo","R-14","Parcial",2,"ISO 27001 A.8.16","Casos de uso OT en producción"],
+  ["C-15","Gestión de accesos privilegiados (PAM)","Preventivo","R-01, R-05","Propuesto",1,"ISO 27001 A.8.2 · NIST PR.AA","% de cuentas privilegiadas bajo bóveda"],
+  ["C-16","Acceso justo a tiempo con aprobación dual","Preventivo","R-01, R-05","Propuesto",1,"IEC 62443-3-3 SR 1.3","Sesiones temporales y aprobaciones registradas"],
+  ["C-17","Grabación y supervisión de sesiones remotas","Detectivo","R-01, R-05","Propuesto",1,"ISO 27001 A.8.16","% de sesiones grabadas y revisadas"],
+  ["C-18","Revisión periódica de accesos y permisos","Preventivo","R-01, R-08","Parcial",2,"ISO 27001 A.5.18","% de accesos revisados cada trimestre"],
+  ["C-19","Concienciación y simulación de phishing","Preventivo","R-01","Declarado",3,"ISO 27001 A.7.2.2","Tasa de clics y de reporte de correos"],
+  ["C-20","Evaluación y contrato de terceros con derechos de auditoría","Preventivo","R-05","Parcial",2,"ISO 27001 A.5.19 a A.5.22","% de proveedores evaluados y con cláusulas"],
+  ["C-21","Gestión de vulnerabilidades en OT","Preventivo","R-11, R-12","Propuesto",2,"CIS 7 · IEC 62443-2-3","Tiempo medio de remediación por criticidad"],
+  ["C-22","Firmware firmado y verificación de integridad","Preventivo","R-12","Propuesto",2,"IEC 62443-4-2 CR 3.4","% de dispositivos con firmware verificado"],
+  ["C-23","Endurecimiento de gateways y dispositivos IIoT","Preventivo","R-11","Propuesto",1,"IEC 62443-4-2 · CIS 4","Configuraciones base aplicadas y auditadas"],
+  ["C-24","Plan de respuesta a incidentes OT y ejercicios","Correctivo","R-02, R-03","Parcial",1,"NIST RS · ISO 27001 A.5.24","Ejercicio anual con operaciones y resultados"],
+  ["C-25","Operación local autónoma y continuidad","Correctivo","R-06","Propuesto",1,"ISO 22301 · IEC 62443-3-3 SR 7.2","Prueba semestral de operación sin enlace global"],
+  ["C-26","Registro de tratamientos y evaluación de impacto","Preventivo","R-08, R-10","Propuesto",1,"ISO 27701 · GDPR Art. 30 y 35","Registro actualizado y EIPD aprobadas"]
+];
+
+const N = [
+  ["L-01","Reglamento General de Protección de Datos (RGPD)","Legal","Unión Europea y EEE","Base jurídica, minimización, derechos de los titulares, evaluación de impacto, notificación de brechas en 72 horas","Alta: empleados y operaciones en Europa","Parcial","Registro de tratamientos por país y base jurídica documentada",1],
+  ["L-02","RGPD del Reino Unido y Data Protection Act 2018","Legal","Reino Unido","Mismas obligaciones que el RGPD con régimen propio y régimen de transferencias","Alta: plantas y empleados británicos","Parcial","Verificar decisiones de adecuación del Reino Unido y cláusulas contractuales",2],
+  ["L-03","LGPD y Resolución CD/ANPD nº 19/2024","Legal","Brasil","Base jurídica, derechos, encargado de protección de datos y reglas de transferencia internacional","Alta: operaciones y proveedores en Brasil","Parcial","Aplicar cláusulas contractuales tipo del ANPD y registrar transferencias",2],
+  ["L-04","POPIA","Legal","Sudáfrica","Condiciones de licitud, seguridad y notificación de vulneraciones","Alta: plantas en Sudáfrica","No evidenciada","Evaluar la aplicabilidad y nombrar responsable de información",2],
+  ["L-05","DPDP Act 2023 y DPDP Rules 2025","Legal","India","Consentimiento informado, deberes del responsable, derechos y seguridad de datos","Alta: operaciones y proveedores en India","No evidenciada","Incorporar las reglas notificadas en noviembre de 2025 al marco global",2],
+  ["L-06","CCPA y CPRA","Legal","California, Estados Unidos","Transparencia, derechos de acceso y supresión, limitación del uso de datos sensibles","Media: empleados y clientes en California","No evidenciada","Mapear datos de empleados californianos y aplicar avisos",3],
+  ["L-07","PIPL","Legal","China","Consentimiento separado, localización de datos y evaluación previa de transferencias","Alta: plantas y socios en China","No evidenciada","Diseñar almacenamiento local y evaluación de transferencias",1],
+  ["L-08","Directiva NIS2","Legal","Unión Europea","Gestión de riesgos de ciberseguridad, deberes de los órganos de dirección y notificación de incidentes","Alta: manufactura incluida entre los sectores cubiertos","No evidenciada","Evaluar designación como entidad importante y adaptar la notificación",1],
+  ["L-09","Reglamento de Ciberresiliencia (CRA)","Legal","Unión Europea","Seguridad por diseño, gestión de vulnerabilidades y notificación de incidentes de productos con elementos digitales","Indirecta: exige conformidad de proveedores de equipos conectados","No evidenciada","Incluir requisitos CRA en pliegos y contratos de compra de equipos",2],
+  ["L-10","Reglamento de Datos (Data Act)","Legal","Unión Europea","Acceso y uso de datos generados por productos conectados y obligaciones contractuales","Media: equipos industriales conectados adquiridos en la UE","No evidenciada","Revisar contratos de equipos y derechos de acceso a datos",3],
+  ["L-11","Reglamento de Maquinaria 2023/1230","Legal","Unión Europea","Requisitos de seguridad, incluida la seguridad digital, para máquinas comercializadas","Media: nuevas líneas de producción en la UE","No evidenciada","Incorporar requisitos digitales en la especificación de nuevas líneas",3],
+  ["L-12","Otros regímenes locales de protección de datos","Legal","Multinacional","Obligaciones locales de consentimiento, registro y transferencia (KVKK, PDP Indonesia, PDPA Tailandia, LFPDPPP México)","Media: según la huella de plantas y empleados","No evidenciada","Mantener una matriz de requisitos por jurisdicción actualizada",3],
+  ["L-13","Normativa laboral y de monitoreo del trabajo","Legal","Multinacional","Proporcionalidad del monitoreo, información previa y consulta a representación laboral","Alta: video, biometría y control de turnos","No evidenciada","Evaluar proporcionalidad por país y documentar la consulta laboral",2],
+  ["V-01","ISO/IEC 27001:2022 y Enmienda 1:2024","Voluntario","Internacional","Sistema de gestión de seguridad de la información y evaluación de riesgos","Alta: marco rector del programa corporativo","Parcial","Extender el alcance del SGSI a los procesos OT y a la sala global",1],
+  ["V-02","ISO/IEC 27701:2025","Voluntario","Internacional","Sistema de gestión de la privacidad, independiente y ampliado","Alta: armoniza el cumplimiento multinacional","No evidenciada","Integrar la gestión de privacidad con el SGSI y el registro de tratamientos",2],
+  ["V-03","ISO 31000:2018","Voluntario","Internacional","Principios y directrices de gestión del riesgo","Alta: metodología de la matriz de riesgos","Declarado","Alinear la evaluación con criterios de apetito de riesgo aprobados",2],
+  ["V-04","ISO 22301:2019","Voluntario","Internacional","Sistema de gestión de continuidad del negocio","Alta: operación local autónoma y recuperación","No evidenciada","Definir objetivos de recuperación y probar la continuidad de planta",2],
+  ["V-05","IEC 62443-2-1 y 2-4","Voluntario","Internacional","Sistema de gestión de seguridad para el operador de instalación y requisitos para proveedores","Alta: gobierno de la seguridad industrial","No evidenciada","Adoptar el modelo de madurez y exigir requisitos a integradores",1],
+  ["V-06","IEC 62443-3-2 y 3-3","Voluntario","Internacional","Evaluación de riesgos del sistema y requisitos de seguridad del sistema (zonas y conductos)","Alta: base de la segmentación","No evidenciada","Diseñar zonas y conductos y verificar los niveles de seguridad objetivo",1],
+  ["V-07","IEC 62443-4-1 y 4-2","Voluntario","Internacional","Ciclo de vida seguro de desarrollo y requisitos de componentes","Media: aplica a fabricantes de equipos, no a Unilever","No evidenciada","Exigir certificación o conformidad a los fabricantes de equipos",3],
+  ["V-08","NIST Cybersecurity Framework 2.0","Voluntario","Internacional","Funciones de gobernar, identificar, proteger, detectar, responder y recuperar","Alta: lenguaje común con la dirección","Parcial","Usar perfiles para medir la madurez actual y objetivo",2],
+  ["V-09","NIST SP 800-82 Rev. 3","Voluntario","Internacional","Guía de seguridad para tecnología de operación","Alta: controles técnicos de referencia para OT","No evidenciada","Adoptar como catálogo de controles para la planta conectada",2],
+  ["V-10","CIS Critical Security Controls v8.1","Voluntario","Internacional","18 controles priorizados y salvaguardas verificables","Alta: hoja de ruta de implementación","Parcial","Medir la implementación por salvaguarda en entornos IT y OT",3],
+  ["V-11","MITRE ATT&CK for ICS","Voluntario","Internacional","Tácticas y técnicas de adversarios contra sistemas industriales","Alta: base para detección y ejercicios","No evidenciada","Mapear reglas de detección y escenarios de prueba",3]
+];
+
+/* ============================ UTILIDADES ============================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const critClass = (c) => c === "Crítico" ? "crit" : c === "Alto" ? "high" : c === "Medio" ? "med" : "low";
+const levelOf = (p, i) => { const s = p * i; return s >= 20 ? "Crítico" : s >= 12 ? "Alto" : s >= 6 ? "Medio" : "Bajo"; };
+const statePill = (s) => s === "Declarado" ? "b" : s === "Parcial" ? "a" : "r";
+const prioPill = (p) => p === 1 ? '<span class="pill r">P1 · Inmediata</span>' : p === 2 ? '<span class="pill a">P2 · 3-9 meses</span>' : '<span class="pill n">P3 · 9-18 meses</span>';
+const evPill = (e) => { const l = e.toLowerCase(); const c = l.indexOf("parcial") === 0 ? "a" : l.indexOf("no") === 0 ? "r" : l.indexOf("declarado") === 0 ? "b" : "n"; return '<span class="pill ' + c + '">' + esc(e) + "</span>"; };
+
+/* ============================ TABLAS ============================ */
+const cols1 = [
+  { h: "ID", k: 0, cls: "id" }, { h: "Activo", k: 1 }, { h: "Tipo", k: 2 }, { h: "Ubicación", k: 3 },
+  { h: "Criticidad", k: 4, r: (v) => '<span class="pill ' + critClass(v) + '">' + v + "</span>" },
+  { h: "C", k: 5 }, { h: "I", k: 6 }, { h: "D", k: 7 }, { h: "Justificación", k: 8 }, { h: "Dependencias", k: 9 }
+];
+const cols1b = [
+  { h: "ID", k: 0, cls: "id" }, { h: "Tipo de información", k: 1 }, { h: "Ejemplos", k: 2 },
+  { h: "Clasificación", k: 3 }, { h: "Sensibilidad", k: 4, r: (v) => '<span class="pill ' + (v === "Muy alta" || v === "Crítica" ? "crit" : v === "Alta" ? "high" : v === "Media" ? "med" : "low") + '">' + v + "</span>" },
+  { h: "Justificación y protección requerida", k: 5 }
+];
+const cols2 = [
+  { h: "ID", k: 0, cls: "id" }, { h: "Riesgo", k: 1 }, { h: "Activo afectado", k: 2 }, { h: "Amenaza", k: 3 }, { h: "Vulnerabilidad", k: 4 },
+  { h: "Prob.", k: 5 }, { h: "Imp.", k: 6 },
+  { h: "Nivel", k: 7, r: (v, row) => '<span class="pill ' + critClass(levelOf(row[5], row[6])) + '">' + levelOf(row[5], row[6]) + " · " + row[5] * row[6] + "</span>" },
+  { h: "Controles existentes", k: 8 }, { h: "Estrategia de tratamiento", k: 9 }
+];
+const cols3 = [
+  { h: "ID", k: 0, cls: "id" }, { h: "Elemento", k: 1 }, { h: "Categoría", k: 2 },
+  { h: "Clasificación", k: 3 }, { h: "Riesgo asociado", k: 4 }, { h: "Mecanismo de protección", k: 5 }, { h: "Recomendación", k: 6 }
+];
+const cols3b = [
+  { h: "Atributo", k: 0 }, { h: "Mecanismo", k: 1 }, { h: "Controles técnicos", k: 2 }, { h: "Controles organizativos", k: 3 }, { h: "Métrica de verificación", k: 4 }
+];
+const cols4 = [
+  { h: "ID", k: 0, cls: "id" }, { h: "Control", k: 1 }, { h: "Tipo", k: 2 }, { h: "Riesgos mitigados", k: 3 },
+  { h: "Estado", k: 4, r: (v) => '<span class="pill ' + statePill(v) + '">' + v + "</span>" },
+  { h: "Prioridad", k: 5, r: (v) => prioPill(v) }, { h: "Marco de referencia", k: 6 }, { h: "Verificación de eficacia", k: 7 }
+];
+const cols5 = [
+  { h: "ID", k: 0, cls: "id" }, { h: "Norma o requisito", k: 1 },
+  { h: "Tipo", k: 2, r: (v) => '<span class="pill ' + (v === "Legal" ? "b" : "n") + '">' + v + "</span>" },
+  { h: "Jurisdicción", k: 3 }, { h: "Requisito clave", k: 4 }, { h: "Aplicabilidad", k: 5 },
+  { h: "Evidencia", k: 6, r: (v) => evPill(v) }, { h: "Acción recomendada", k: 7 }, { h: "Prioridad", k: 8, r: (v) => prioPill(v) }
+];
+
+function renderTable(el, cols, rows) {
+  let h = "<thead><tr>" + cols.map((c, i) => '<th scope="col" data-i="' + i + '" style="cursor:pointer" title="Ordenar">' + esc(c.h) + "</th>").join("") + "</tr></thead><tbody>";
+  if (!rows.length) h += '<tr><td colspan="' + cols.length + '"><div class="empty">No hay resultados con los filtros aplicados.</div></td></tr>';
+  rows.forEach((r) => {
+    h += "<tr>" + cols.map((c) => {
+      const v = r[c.k];
+      const inner = c.r ? c.r(v, r) : esc(v);
+      return "<td" + (c.cls ? ' class="' + c.cls + '"' : "") + ">" + inner + "</td>";
+    }).join("") + "</tr>";
+  });
+  el.innerHTML = h + "</tbody>";
+}
+
+/* ============================ MATRICES ============================ */
+const state = {};
+function bindMatrix(n, cols, rows, extra, filterText) {
+  state[n] = { cols: cols, rows: rows, extra: extra || null, sort: null, ft: filterText || null };
+  const q = $("#q" + n), f = $("#f" + n), count = $("#c" + n), t = $("#t" + n);
+  function draw() {
+    let data = state[n].rows.slice();
+    const term = (q.value || "").toLowerCase().trim();
+    const filt = f.value;
+    const txt = (r) => r.join(" ") + (state[n].ft ? " " + state[n].ft(r) : "");
+    if (term) data = data.filter((r) => txt(r).toLowerCase().indexOf(term) !== -1);
+    if (filt) data = data.filter((r) => txt(r).indexOf(filt) !== -1);
+    if (state[n].sort) {
+      const s = state[n].sort;
+      data.sort((a, b) => {
+        const x = a[s.i], y = b[s.i];
+        const nx = typeof x === "number", ny = typeof y === "number";
+        if (nx && ny) return s.dir * (x - y);
+        return s.dir * String(x).localeCompare(String(y), "es");
+      });
+    }
+    renderTable(t, cols, data);
+    count.textContent = data.length + " de " + state[n].rows.length + " filas";
+    $$("th", t).forEach((th) => th.addEventListener("click", () => {
+      const i = +th.dataset.i;
+      const cur = state[n].sort;
+      state[n].sort = cur && cur.i === i ? { i: i, dir: -cur.dir } : { i: i, dir: 1 };
+      draw();
+    }));
+  }
+  q.addEventListener("input", draw);
+  f.addEventListener("change", draw);
+  draw();
+  return draw;
+}
+
+function csv(n) {
+  const s = state[n];
+  const lines = [s.cols.map((c) => '"' + c.h.replace(/"/g, '""') + '"').join(";")];
+  s.rows.forEach((r) => lines.push(s.cols.map((c) => '"' + String(r[c.k]).replace(/"/g, '""') + '"').join(";")));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "matriz-" + n + "-unilever-grc.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+bindMatrix(1, cols1, A, "1b");
+bindMatrix(2, cols2, R, null, (r) => levelOf(r[5], r[6]) + " " + (r[5] * r[6]));
+bindMatrix(3, cols3, P, "3b");
+bindMatrix(4, cols4, C);
+bindMatrix(5, cols5, N);
+renderTable($("#t1b"), cols1b, A_INFO);
+renderTable($("#t3b"), cols3b, P_MEC);
+$$("[data-csv]").forEach((b) => b.addEventListener("click", () => csv(b.dataset.csv)));
+
+/* mapa de calor */
+(function heat() {
+  const el = $("#heatmap");
+  const counts = {};
+  R.forEach((r) => { const k = r[5] + "-" + r[6]; counts[k] = (counts[k] || 0) + 1; });
+  let h = '<div class="axis"></div>';
+  for (let p = 1; p <= 5; p++) h += '<div class="axis">P' + p + "</div>";
+  for (let i = 5; i >= 1; i--) {
+    h += '<div class="axis">I' + i + "</div>";
+    for (let p = 1; p <= 5; p++) {
+      const s = p * i, lvl = s >= 20 ? "crit" : s >= 12 ? "high" : s >= 6 ? "mid" : "low";
+      const n = counts[p + "-" + i] || 0;
+      h += '<div class="cell ' + lvl + '" title="Probabilidad ' + p + " · Impacto " + i + " · Nivel " + s + '">' + (n || "") + (n ? "<small>riesgo" + (n > 1 ? "s" : "") + "</small>" : "") + "</div>";
+    }
+  }
+  el.innerHTML = h;
+})();
+
+/* ============================ RUTAS ============================ */
+const views = $$(".view");
+const matrices = $$(".matrix");
+const navLinks = $$("#nav a");
+const titles = {};
+views.forEach((v) => { titles[v.id.replace("view-", "")] = v.dataset.title; });
+const mviews = { "matriz-1": "parte-1", "matriz-2": "parte-2", "matriz-3": "parte-3", "matriz-4": "parte-4", "matriz-5": "parte-5" };
+let current = "inicio";
+
+function showView(id) {
+  views.forEach((v) => v.classList.toggle("active", v.id === "view-" + id));
+  matrices.forEach((m) => m.classList.remove("active"));
+  document.body.style.overflow = "";
+  current = id;
+  navLinks.forEach((a) => a.classList.toggle("active", a.dataset.view === id));
+  document.title = (titles[id] || "Informe") + " · Unilever GRC";
+  window.scrollTo(0, 0);
+}
+function showMatrix(id) {
+  matrices.forEach((m) => m.classList.toggle("active", m.id === id));
+  document.body.style.overflow = "hidden";
+  navLinks.forEach((a) => a.classList.toggle("active", a.dataset.view === mviews[id]));
+  const t = $("#" + id + " .mt");
+  document.title = (t ? t.textContent : "Matriz") + " · Unilever GRC";
+  const body = $("#" + id + " .mx-body");
+  if (body) body.scrollTop = 0;
+}
+function route() {
+  const h = (location.hash || "#inicio").slice(1);
+  if (mviews[h]) showMatrix(h);
+  else showView(titles[h] ? h : "inicio");
+  closeMenu();
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* menú móvil */
+const sb = $("#sidebar"), bd = $("#backdrop"), mb = $("#menuBtn");
+function closeMenu() { sb.classList.remove("open"); bd.classList.remove("show"); mb.setAttribute("aria-expanded", "false"); }
+mb.addEventListener("click", () => {
+  const open = sb.classList.toggle("open");
+  bd.classList.toggle("show", open);
+  mb.setAttribute("aria-expanded", String(open));
+});
+bd.addEventListener("click", closeMenu);
+
+/* teclado: Esc vuelve al informe */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const open = matrices.filter((m) => m.classList.contains("active"))[0];
+    if (open) location.hash = "#" + mviews[open.id];
+  }
+});
+
+/* marcar vista actual al hacer clic */
+navLinks.forEach((a) => a.addEventListener("click", closeMenu));
+})();
+</script>
+</body>
+</html>
+
