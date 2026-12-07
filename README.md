@@ -4,6 +4,8 @@ Proyecto final del curso **Tópicos Especiales I · Gobernanza, Riesgo y Cumplim
 
 **Estudiante:** Gabriel Mosquera · **Grupo:** 1S3231 · **Profesor:** Eduardo Snape
 
+**Informe publicado:** https://gabrielmosquera16.github.io/unilever-grc-informe/
+
 ## Contenido
 
 Informe ejecutivo interactivo en HTML5 con las cinco partes solicitadas, cada una con su matriz de análisis:
